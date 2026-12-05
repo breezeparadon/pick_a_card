@@ -11,9 +11,10 @@ export const ASK_MAX_CHARS = 300;
 
 /**
  * Gemini model for "ask more". Free-tier model names change often — override with the
- * GEMINI_MODEL env var instead of editing code. "gemini-flash-latest" is Google's rolling alias.
+ * GEMINI_MODEL env var instead of editing code. Verified working on the free tier 2026-12-05 (~4s);
+ * gemini-3.8-flash timed out at 20s in the same test.
  */
-export const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 /** Free questions per visitor per day (Asia/Bangkok day). Override with ASK_DAILY_LIMIT. */
 export const DEFAULT_ASK_DAILY_LIMIT = 3;
