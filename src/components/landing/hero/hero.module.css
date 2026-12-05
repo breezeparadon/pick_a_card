@@ -43,11 +43,11 @@
   top: 50%;
   left: 50%;
   display: none;
-  width: var(--ring-card, min(17vw, 9.5svh));
+  width: var(--ring-card, min(31vw, 17svh));
   aspect-ratio: 480 / 820;
   translate: -50% -50%;
   transform-style: preserve-3d;
-  transform: translateY(var(--ring-y, 0px)) rotateY(var(--ring-angle)) translateZ(var(--ring-radius, min(44vw, 26svh))) rotateZ(var(--card-roll));
+  transform: translateY(var(--ring-y, 0px)) rotateY(var(--ring-angle)) translateZ(var(--ring-radius, min(62vw, 34svh))) rotateZ(var(--card-roll));
 }
 
 .ringFace {

@@ -8,12 +8,9 @@ const rowTilts = [-28, -10, 8, 26];
 const cardsPerRow = 9;
 const cardBackSlots = new Set([2, 7, 12, 16, 24, 31]);
 
-/** Mobile: two tilted rings of double-sided cards (face out front, card back behind) filling the screen behind the copy. */
-const RING_CARDS = 10;
-const RINGS = [
-  { y: "-24svh", seed: 5 },
-  { y: "24svh", seed: 41 },
-];
+/** Mobile: one large tilted ring of double-sided cards (face out front, card back behind) behind the copy. */
+const RING_CARDS = 12;
+const RINGS = [{ y: "-7svh", seed: 5 }];
 
 function CardRing({ y, seed }: { y: string; seed: number }) {
   return Array.from({ length: RING_CARDS }, (_, index) => {
