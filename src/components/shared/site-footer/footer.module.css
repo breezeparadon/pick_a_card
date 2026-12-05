@@ -86,11 +86,12 @@
 
 .wordmark {
   position: relative;
-  height: 0.75em;
+  /* Show the whole word (it used to bleed off the bottom, which read as a clipping bug). */
+  padding-bottom: 0.06em;
   overflow: hidden;
   text-align: center;
-  line-height: 0.85;
-  font-size: clamp(4rem, 35vw, 36rem);
+  line-height: 1;
+  font-size: clamp(4rem, 31vw, 32rem);
   white-space: nowrap;
   user-select: none;
 }

@@ -134,7 +134,7 @@ export function ServiceRail({ heading, children, slideLabels }: {
               type="button"
               aria-label={label}
               aria-current={activeIndex === index ? "true" : undefined}
-              className="grid size-11 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-violet-500"
+              className="grid h-11 min-w-6 place-items-center rounded-full px-0.5 focus-visible:ring-2 focus-visible:ring-violet-500"
               onClick={() => {
                 const slide = slides.current[index];
                 if (slide) frame.current?.scrollTo({ left: slide.offset, behavior: "instant" });
