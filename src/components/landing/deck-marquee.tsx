@@ -1,3 +1,4 @@
+import { Phrase } from "@/components/shared/phrase";
 import Image from "next/image";
 import { CARDS } from "@/content/cards";
 import { landing } from "@/content/site";
@@ -11,7 +12,7 @@ export function DeckMarquee() {
     <section id="deck" aria-labelledby="deck-title" className="relative isolate overflow-x-clip border-y border-night-700 bg-night-900 py-20 md:py-28">
       <div className="mx-auto mb-10 max-w-6xl px-5 text-center md:mb-14">
         <p className="mb-3 text-sm font-semibold text-violet-300">{landing.deck.eyebrow}</p>
-        <h2 id="deck-title" className="font-display text-3xl leading-tight md:text-5xl">{landing.deck.title}</h2>
+        <h2 id="deck-title" className="font-display text-[clamp(1.5rem,7vw,1.875rem)] leading-tight md:text-5xl"><Phrase text={landing.deck.title} /></h2>
       </div>
       <DeckScene>
         {[featured.slice(0, 14), featured.slice(14)].map((row, index) => (

@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { Fragment, useRef, type ReactNode } from "react";
+import { Phrase } from "@/components/shared/phrase";
 import styles from "./about.module.css";
 
 export function AboutScene({ wordmark, children }: { wordmark: string; children: ReactNode }) {
@@ -13,10 +14,10 @@ export function AboutScene({ wordmark, children }: { wordmark: string; children:
     <div ref={scene} className="mx-auto max-w-6xl">
       <motion.div
         aria-hidden="true"
-        className={`${styles.wordmark} mb-8 text-center font-gothic text-[clamp(5rem,22vw,15rem)] leading-none md:mb-12`}
+        className={`${styles.wordmark} mb-5 text-center font-gothic text-[clamp(5rem,22vw,15rem)] leading-none md:mb-12`}
         style={{ "--wordmark-x": x } as MotionStyle}
       >
-        {wordmark}
+        <Phrase text={wordmark} />
       </motion.div>
       {children}
     </div>
@@ -68,22 +69,32 @@ function RevealPhrase({ progress, start, children }: {
   return <motion.span className={styles.phrase} style={{ "--phrase-opacity": opacity } as MotionStyle}>{children}</motion.span>;
 }
 
-export function CollagePhoto({ className, children }: { className: string; children: ReactNode }) {
+export function CollageCard({ className, index, rotation, children }: {
+  className: string;
+  index: number;
+  rotation: string;
+  children: ReactNode;
+}) {
   const frame = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "end start"] });
   const clip = useTransform(scrollYProgress, [0, 0.4], ["inset(100% 0 0 0)", "inset(0% 0 0 0)"]);
   const y = useTransform(scrollYProgress, [0, 1], [40, -40]);
 
+  const side = [0, -1, 1][index];
+  const fanRange = [0.2, 0.62];
+  const spread = useTransform(scrollYProgress, fanRange, [`${side * 15}%`, `${side * 58}%`]);
+  const fanY = useTransform(scrollYProgress, fanRange, ["0px", side === 0 ? "0px" : "12px"]);
+  const angle = useTransform(scrollYProgress, fanRange, [`${side * 4}deg`, `${side * 14}deg`]);
+
   return (
-    <div ref={frame} className={`relative min-w-0 ${className}`}>
+    <div ref={frame} className={`relative aspect-[480/820] min-w-0 ${styles.frame} ${side === 0 ? styles.center : side < 0 ? styles.left : styles.right} ${className}`}>
       <motion.div
-        className={`${styles.frame} absolute inset-0 overflow-hidden rounded-3xl bg-night-800`}
-        style={{ "--photo-clip": clip } as MotionStyle}
+        className={`${styles.card} absolute inset-0`}
+        style={{ "--card-y": y, "--card-clip": clip, "--fan-x": spread, "--fan-y": fanY, "--fan-angle": angle } as MotionStyle}
       >
-        <motion.div className={`${styles.photo} absolute inset-0`} style={{ "--photo-y": y } as MotionStyle}>
+        <div className={`${styles.face} absolute inset-0 overflow-hidden rounded-[8px] bg-night-800 ${rotation} ${styles.rotation}`}>
           {children}
-          <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-night-950/40 to-transparent" />
-        </motion.div>
+        </div>
       </motion.div>
     </div>
   );

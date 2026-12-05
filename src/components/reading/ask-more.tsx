@@ -1,5 +1,6 @@
 "use client";
 
+import { Phrase } from "@/components/shared/phrase";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { SendHorizontal } from "lucide-react";
 import { ask, reading } from "@/content/site";
@@ -14,6 +15,8 @@ export interface AskMoreProps {
   question: string;
   topic: Topic;
   drawn: DrawnCard[];
+  /** Misa's answer to the opening question, once it arrives (used by the share image). */
+  onAnswer?: (answer: string) => void;
 }
 
 type ChatEntry = { question: string; result?: AskResponse };
@@ -37,7 +40,7 @@ async function askMisa(question: string, topic: Topic, drawn: DrawnCard[]): Prom
   }
 }
 
-export function AskMore({ question: initialQuestion, topic, drawn }: AskMoreProps) {
+export function AskMore({ question: initialQuestion, topic, drawn, onAnswer }: AskMoreProps) {
   const titleId = useId();
   const counterId = useId();
   const thread = useRef<HTMLDivElement>(null);
@@ -46,12 +49,19 @@ export function AskMore({ question: initialQuestion, topic, drawn }: AskMoreProp
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState<ChatEntry[]>([{ question: initialQuestion }]);
 
+  const onAnswerRef = useRef(onAnswer);
+  useEffect(() => {
+    onAnswerRef.current = onAnswer;
+  });
+
   useEffect(() => {
     // StrictMode replays the effect. Both setups subscribe to the same POST.
     const request = openingRequest.current ??= askMisa(initialQuestion, topic, drawn);
     let subscribed = true;
     void request.then((result) => {
-      if (subscribed) setHistory([{ question: initialQuestion, result }]);
+      if (!subscribed) return;
+      setHistory([{ question: initialQuestion, result }]);
+      if (result.ok) onAnswerRef.current?.(result.answer);
     });
     return () => { subscribed = false; };
   }, [initialQuestion, topic, drawn]);
@@ -94,7 +104,7 @@ export function AskMore({ question: initialQuestion, topic, drawn }: AskMoreProp
         <header className="flex flex-wrap items-center justify-between gap-2 border-b border-night-700 p-3 sm:p-4">
           <div className="flex min-w-0 items-center gap-3">
             <WitchAvatar className="size-10" />
-            <h2 id={titleId} className="font-display text-lg leading-snug text-bone-50 sm:text-xl">{ask.title}</h2>
+            <h2 id={titleId} className="font-display text-[clamp(1rem,4.5vw,1.25rem)] leading-snug text-bone-50 md:text-xl"><Phrase text={ask.title} /></h2>
           </div>
           {remaining !== undefined && (
             <p className="rounded-full bg-night-800 px-2.5 py-1 text-xs text-bone-300">

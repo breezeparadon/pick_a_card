@@ -1,10 +1,10 @@
 import { ChevronRight, GalleryHorizontalEnd, Palette, Sun, WandSparkles, type LucideIcon } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
-import { photos } from "@/content/photos";
+import { Phrase } from "@/components/shared/phrase";
 import { services, servicesSection, servicesSoon, type ServiceIcon } from "@/content/site";
 import { focusRing } from "./reading-link";
+import { ServiceArt } from "./services/service-art";
 import { ServiceRail } from "./services/service-rail";
 import styles from "./services/services.module.css";
 
@@ -15,41 +15,39 @@ const serviceIcons = {
   palette: Palette,
 } satisfies Record<ServiceIcon, LucideIcon>;
 
-const photoSizes =
-  "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) min(35.2vw, 52.8svh, 27.5rem), min(78vw, 24rem)";
-
 export function Services() {
   const liveCount = services.filter(({ status }) => status === "live").length;
 
   return (
     <section id="services" aria-labelledby="services-title" className="relative scroll-mt-20">
       <ServiceRail
+        slideLabels={services.map(({ title }) => title)}
         heading={
           <>
-            <p className="mb-3 text-sm font-semibold text-violet-300">{servicesSection.eyebrow}</p>
+            <p className="mb-3 text-sm font-semibold text-violet-300"><Phrase text={servicesSection.eyebrow} /></p>
             <h2 id="services-title" className="font-display text-3xl leading-tight md:text-5xl">
-              {servicesSection.title}
+              <Phrase text={servicesSection.title} />
             </h2>
             <p className="mt-5 leading-relaxed text-bone-300 md:text-lg">{servicesSection.body}</p>
             <p className="mt-5 text-sm font-semibold text-candy-200">{servicesSection.liveCount(liveCount)}</p>
           </>
         }
       >
-        {services.map(({ key, status, icon, photo, href, title, subtitle, cta }) => {
+        {services.map(({ key, status, icon, href, title, subtitle, cta }) => {
           const Icon = serviceIcons[icon];
           const live = status === "live";
           const titleId = `services-${key}-title`;
           const soonId = `services-${key}-soon`;
-          const { src, alt } = photos[photo];
-          const cardClass = "relative isolate flex aspect-[3/4] flex-col justify-between gap-4 rounded-3xl bg-night-900 p-5 md:p-6";
+          const cardClass = "relative isolate flex aspect-[3/4] flex-col justify-between gap-4 rounded-[8px] bg-night-800 p-5 md:rounded-3xl md:p-6";
 
           const content = (
             <>
-              <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl" aria-hidden="true">
-                <div className={`${styles.photo} ${live ? "" : "grayscale"}`}>
-                  <Image src={src} alt={alt} fill sizes={photoSizes} className="object-cover" />
+              <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]" aria-hidden="true">
+                <div className={styles.glow} />
+                <div className={`${styles.art} ${live ? "" : "opacity-45 grayscale"}`}>
+                  <ServiceArt service={key} />
                 </div>
-                <div className={`absolute inset-0 bg-linear-to-t from-night-950 via-night-950/55 to-night-950/0 ${live ? "" : "after:absolute after:inset-0 after:bg-night-950/30"}`} />
+                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-night-950 to-transparent" />
               </div>
               <span
                 aria-hidden="true"
@@ -73,7 +71,7 @@ export function Services() {
                 </div>
               )}
               <div>
-                <h3 id={titleId} className="font-display text-xl leading-snug text-bone-50 md:text-2xl">{title}</h3>
+                <h3 id={titleId} className="font-display text-xl leading-snug text-bone-50 md:text-2xl"><Phrase text={title} /></h3>
                 <p className="mt-1 text-sm leading-relaxed text-bone-300">{subtitle}</p>
                 {live && (
                   <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-candy-200">

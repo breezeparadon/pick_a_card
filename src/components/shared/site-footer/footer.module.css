@@ -1,0 +1,181 @@
+.footer {
+  background:
+    radial-gradient(circle at 21px 29px, color-mix(in srgb, var(--color-violet-300) 15%, transparent) 1px, transparent 1.5px) 0 0 / 137px 113px,
+    radial-gradient(circle at 49px 62px, color-mix(in srgb, var(--color-bone-50) 10%, transparent) 0.75px, transparent 1.25px) 0 0 / 181px 97px,
+    linear-gradient(var(--color-night-950), var(--color-night-900));
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.meteors {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Head at the right end; tail fades towards the upper left. Whole streak travels down-left. */
+.meteor {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--len);
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-violet-300) 55%, transparent) 70%,
+    var(--color-bone-50)
+  );
+  opacity: 0;
+  transform: rotate(150deg) translateX(0);
+  transform-origin: right center;
+}
+
+.meteor::after {
+  position: absolute;
+  top: 50%;
+  right: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  content: "";
+  translate: 0 -50%;
+  background: var(--color-bone-50);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--color-candy-200) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meteor {
+    animation: meteor var(--dur) var(--delay) linear infinite;
+  }
+}
+
+@keyframes meteor {
+  0% { opacity: 0; transform: rotate(150deg) translateX(0); }
+  1.5% { opacity: 1; }
+  9% { opacity: 0; transform: rotate(150deg) translateX(520px); }
+  100% { opacity: 0; transform: rotate(150deg) translateX(520px); }
+}
+
+.hairline {
+  position: relative;
+  height: 1px;
+}
+
+.hairline::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--color-violet-300), var(--color-candy-200), transparent);
+  opacity: 0.42;
+  transform-origin: left;
+}
+
+.hairline > svg {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  opacity: 0.65;
+}
+
+.wordmark {
+  position: relative;
+  height: 0.75em;
+  overflow: hidden;
+  text-align: center;
+  line-height: 0.85;
+  font-size: clamp(4rem, 35vw, 36rem);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.wordmark > span {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-violet-300) 35%, transparent);
+}
+
+.wordmark > span::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-wordmark);
+  background: linear-gradient(
+    105deg,
+    transparent 24%,
+    color-mix(in srgb, var(--color-candy-400) 17%, transparent) 46%,
+    color-mix(in srgb, var(--color-violet-300) 20%, transparent) 57%,
+    transparent 76%
+  ) 50% 0 / 240% 100%;
+  background-clip: text;
+  -webkit-text-stroke: 0;
+}
+
+.wordmark > svg {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hairline[data-drawn]::before {
+    animation: draw 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hairline[data-drawn] > svg {
+    animation: twinkle 4.8s 0.15s ease-in-out infinite;
+  }
+
+  .hairline[data-drawn] > svg:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+
+  .hairline[data-drawn] > svg:nth-child(3) {
+    animation-delay: 0.65s;
+  }
+
+  .wordmark > span::after {
+    animation: shimmer 14s ease-in-out infinite;
+  }
+}
+
+@media (hover: hover) {
+  .footer:hover .wordmark > svg {
+    opacity: 0.8;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .footer:hover .wordmark > svg {
+    animation: twinkle 2.8s ease-in-out infinite both;
+  }
+
+  .footer:hover .wordmark > svg:nth-of-type(2) {
+    animation-delay: 0.14s;
+  }
+
+  .footer:hover .wordmark > svg:nth-of-type(3) {
+    animation-delay: 0.28s;
+  }
+}
+
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  45% { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 15% 0; }
+  50% { background-position: 85% 0; }
+}

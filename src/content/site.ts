@@ -1,14 +1,13 @@
 /** ALL visible UI copy — lead-owned, builders read-only. Card readings live in ./readings. */
-import type { PhotoKey } from "./photos-key";
-import type { Position, ServiceKey, SiamsiLevel, SiamsiTopic, SpreadKind, Topic } from "./types";
+import type { CardId, Position, ServiceKey, SiamsiLevel, SiamsiTopic, SpreadKind, Topic } from "./types";
 
 export const brand = {
-  wordmark: "Pick a Card",
+  wordmark: "Twinkle",
   nameTh: "เปิดไพ่ ถามใจ",
-  tagline: "ไพ่ทาโรต์ใต้แสงจันทร์สีชมพู",
-  metaTitle: "Pick a Card — เปิดไพ่ทาโรต์ ถามใจ",
+  tagline: "ไพ่ทาโรต์ใต้แสงดาว",
+  metaTitle: "Twinkle — ไพ่ทาโรต์ เซียมซี ดวงรายวัน ใต้แสงดาว",
   metaDescription:
-    "เลือกไพ่ทาโรต์ 1 หรือ 3 ใบ อ่านคำทำนายเรื่องความรัก การงาน การเงิน แล้วถามต่อกับแม่มดมิสะได้ ฟรี",
+    "ถามใจกับแม่มดมิสะ เปิดไพ่ทาโรต์ เสี่ยงเซียมซี ดูดวงรายวันและสีมงคลประจำวัน ฟรี ไม่ต้องสมัคร",
 };
 
 export const servicesSoon = "เร็ว ๆ นี้";
@@ -29,7 +28,6 @@ export const services: {
   key: ServiceKey;
   status: "live" | "soon";
   icon: ServiceIcon;
-  photo: PhotoKey;
   label: string;
   href: string;
   title: string;
@@ -41,7 +39,6 @@ export const services: {
     key: "tarot",
     status: "live",
     icon: "cards",
-    photo: "tarotCandle",
     label: "ไพ่ทาโรต์",
     href: "/reading",
     title: "ดูดวงไพ่ทาโรต์",
@@ -53,7 +50,6 @@ export const services: {
     key: "siamsi",
     status: "live",
     icon: "sticks",
-    photo: "incenseCoils",
     label: "เซียมซี",
     href: "/siamsi",
     title: "เสี่ยงเซียมซี",
@@ -63,34 +59,32 @@ export const services: {
   },
   {
     key: "daily",
-    status: "soon",
+    status: "live",
     icon: "sun",
-    photo: "moonCrescentTall",
     label: "ดวงรายวัน",
     href: "/daily",
     title: "ดวงรายวัน",
     subtitle: "เช็กดวงวันนี้ตามวันเกิด",
-    body: "ดวงประจำวันตามวันเกิดของคุณ",
+    body: "เลือกวันเกิด แล้วดูดวงวันนี้ทั้งความรัก การงาน การเงิน สุขภาพ พร้อมเลขและสีนำโชค",
     cta: "ดูดวงวันนี้",
   },
   {
     key: "colors",
-    status: "soon",
+    status: "live",
     icon: "palette",
-    photo: "candleBokeh",
     label: "สีมงคล",
     href: "/colors",
     title: "สีมงคลประจำวัน",
     subtitle: "แต่งตัวเสริมดวงให้ปัง",
-    body: "สีเสื้อเสริมดวงประจำวัน",
+    body: "สีเสื้อมงคลของวันนี้ตามหลักทักษา ทั้งสีเสริมงาน เงิน เมตตา และสีที่ควรเลี่ยง",
     cta: "ดูสีมงคล",
   },
 ];
 
 export const landing = {
   hero: {
-    eyebrow: "ทาโรต์ · เซียมซี · ใต้แสงจันทร์",
-    title: "ถามใจ ใต้แสงเทียน",
+    eyebrow: "ทาโรต์ · เซียมซี · ใต้แสงดาว",
+    title: "ถามใจ ใต้แสงดาว",
     subtitle: "พิมพ์คำถามที่ค้างในใจ แล้วให้แม่มดมิสะเปิดไพ่ตอบ หรือเขย่าเซียมซีเสี่ยงทาย ฟรี ไม่ต้องสมัคร",
     ctaTarot: "เปิดไพ่ทาโรต์",
     ctaSiamsi: "เสี่ยงเซียมซี",
@@ -98,28 +92,29 @@ export const landing = {
   },
   experience: {
     eyebrow: "เปิดไพ่กับแม่มดมิสะ",
-    title: "สี่ขั้น จากคำถามถึงคำตอบ",
+    title: "สี่ขั้น จากคำถาม\u200bถึงคำตอบ",
     counter: (n: number, total: number) => `${String(n).padStart(2, "0")} / ${String(total).padStart(2, "0")}`,
     items: [
-      { title: "พิมพ์คำถามในใจ", body: "เรื่องรัก งาน เงิน หรืออะไรก็ได้ที่อยากรู้ เขียนให้ชัดหนึ่งเรื่อง", photo: "bookQuill" },
-      { title: "สับไพ่ แล้วเลือกด้วยใจ", body: "ไพ่ 78 ใบถูกสับและกางออก เลือก 1 ใบ หรือ 3 ใบ อดีต ปัจจุบัน อนาคต", photo: "tarotScatter" },
-      { title: "เปิดไพ่ใต้แสงเทียน", body: "ไพ่พลิกเผยความหมาย ทั้งด้านตั้งและกลับหัว", photo: "candleStick" },
-      { title: "ฟังคำตอบจากมิสะ", body: "แม่มดมิสะตอบคำถามของคุณจากไพ่ที่เปิดได้ แล้วถามต่อได้อีก", photo: "crystalBallTall" },
-    ] as { title: string; body: string; photo: PhotoKey }[],
+      { title: "พิมพ์คำถามในใจ", body: "เรื่องรัก งาน เงิน หรืออะไรก็ได้ที่อยากรู้ เขียนให้ชัดหนึ่งเรื่อง", art: "question" },
+      { title: "สับไพ่ แล้วเลือกด้วยใจ", body: "ไพ่ 78 ใบถูกสับและกางออก เลือก 1 ใบ หรือ 3 ใบ อดีต ปัจจุบัน อนาคต", art: "shuffle" },
+      { title: "เปิดไพ่ใต้แสงดาว", body: "ไพ่พลิกเผยความหมาย ทั้งด้านตั้งและกลับหัว", art: "reveal" },
+      { title: "ฟังคำตอบจากมิสะ", body: "แม่มดมิสะตอบคำถามของคุณจากไพ่ที่เปิดได้ แล้วถามต่อได้อีก", art: "answer" },
+    ] as { title: string; body: string; art: "question" | "shuffle" | "reveal" | "answer" }[],
     cta: "เริ่มพิมพ์คำถาม",
   },
   about: {
     eyebrow: "รู้จักแม่มดมิสะ",
     wordmark: "MISA",
-    title: "แม่มดตัวน้อย ผู้อ่านไพ่ด้วยหัวใจ",
+    title: "แม่มดตัวน้อย ผู้อ่านไพ่\u200bด้วยหัวใจ",
     body: [
       "มิสะไม่ได้มาเพื่อทำให้คุณกลัวอนาคต แต่มาเพื่อช่วยให้คุณมองเรื่องที่ค้างในใจได้ชัดขึ้น ไพ่ทุกใบมีทั้งด้านสว่างและด้านที่ต้องระวัง",
       "ทุกคำทำนายจบด้วยสิ่งที่คุณลงมือทำได้จริง เพราะสุดท้ายแล้ว คนที่กำหนดทางเดินของคุณ ก็คือตัวคุณเอง",
     ],
-    photos: ["crystalBall", "candleSingle", "moonCrescent"] as PhotoKey[],
+    /** RWS card faces for the collage (High Priestess, The Moon, The Star). */
+    cards: ["major-02", "major-18", "major-17"] as CardId[],
   },
   values: {
-    title: "ทำไมถึงถามมิสะ",
+    title: "ทำไมถึง\u200bถามมิสะ",
     items: [
       { title: "ฟรี ไม่ต้องสมัคร", body: "เปิดไพ่และเสี่ยงเซียมซีได้ทันที ไม่ต้องล็อกอิน ไม่เก็บข้อมูลส่วนตัว" },
       { title: "อบอุ่น ไม่ขู่", body: "คำทำนายทุกใบเขียนให้กำลังใจ บอกทั้งโอกาสและสิ่งที่ควรระวัง" },
@@ -131,11 +126,10 @@ export const landing = {
     title: "เสี่ยงเซียมซี ใต้ควันธูป",
     body: "ตั้งจิต อธิษฐาน แล้วเขย่ากระบอกจนไม้หล่น 28 ใบ 28 คำกลอน พร้อมคำทำนายเจ็ดเรื่อง",
     cta: "ไปเขย่าเซียมซี",
-    photo: "incenseTemple" as PhotoKey,
   },
   steps: {
     eyebrow: "วิธีเล่น",
-    title: "สามขั้น ใต้แสงเทียน",
+    title: "สามขั้น ใต้แสงดาว",
     items: [
       { n: "01", title: "พิมพ์คำถามในใจ", body: "เรื่องความรัก การงาน การเงิน หรืออะไรก็ได้ที่อยากรู้ แล้วเลือกว่าจะเปิด 1 ใบ หรือ 3 ใบ" },
       { n: "02", title: "สับไพ่ แล้วเลือกด้วยใจ", body: "ไพ่ 78 ใบจะถูกสับและกางออก แตะใบที่รู้สึกว่าใช่ ไม่ต้องคิดนาน" },
@@ -144,7 +138,7 @@ export const landing = {
   },
   ask: {
     eyebrow: "ยังสงสัยอยู่ใช่ไหม",
-    title: "ถามต่อได้อีก กับแม่มดมิสะผู้อ่านไพ่ของคุณ",
+    title: "ถามต่อได้อีก กับแม่มดมิสะ\u200bผู้อ่านไพ่ของคุณ",
     body: "แม่มดมิสะตอบคำถามของคุณจากไพ่ที่เปิดได้ แล้วยังถามต่อได้อีก ฟรีวันละไม่กี่คำถาม",
   },
   deck: {
@@ -152,7 +146,7 @@ export const landing = {
     title: "78 ใบ 78 เรื่องเล่า",
   },
   cta: {
-    title: "พร้อมฟังเสียงไพ่หรือยัง",
+    title: "พร้อมฟัง\u200bเสียงไพ่\u200bหรือยัง",
     body: "ใช้เวลาไม่ถึงนาที ไม่ต้องสมัคร ไม่ต้องล็อกอิน",
     button: "เริ่มเปิดไพ่เลย",
   },
@@ -160,22 +154,30 @@ export const landing = {
 
 export const servicesSection = {
   eyebrow: "บริการของมิสะ",
-  title: "วันนี้อยากถามแบบไหน",
+  title: "วันนี้อยากถาม\u200bแบบไหน",
   body: "เลือกวิธีที่ใจคุณเรียกหา ทุกบริการฟรี ไม่ต้องสมัคร",
   liveCount: (count: number) => `เปิดให้ใช้แล้ว ${count} บริการ`,
 };
 
 export const footer = {
+  tagline: "ถามใจใต้แสงดาว กับแม่มดมิสะ",
+  servicesLabel: "บริการ",
+  aboutLabel: "Twinkle",
+  aboutLinks: [
+    { label: "วิธีเปิดไพ่", href: "/#how" },
+    { label: "รู้จักแม่มดมิสะ", href: "/#about" },
+  ],
   disclaimer: "คำทำนายมีไว้เพื่อความบันเทิงและการทบทวนตัวเอง โปรดใช้วิจารณญาณในการตัดสินใจเรื่องสำคัญ",
-  credit: "ภาพไพ่: Rider–Waite–Smith (1909) วาดโดย Pamela Colman Smith — สาธารณสมบัติ",
-  madeWith: "ทำด้วยความรักใต้แสงจันทร์",
+  madeWith: "ทำด้วยความรักใต้แสงดาว",
+  backToTop: "กลับขึ้นด้านบน",
+  copyright: (year: number) => `© ${year} Twinkle`,
 };
 
-export const topics: Record<Topic, { label: string; hint: string; emoji: string }> = {
-  general: { label: "ดวงทั่วไป", hint: "ภาพรวมช่วงนี้ของคุณ", emoji: "🌙" },
-  love: { label: "ความรัก", hint: "คนที่ใช่ คนที่ผ่านมา และหัวใจคุณ", emoji: "🎀" },
-  work: { label: "การงาน", hint: "งาน การเรียน และเส้นทางข้างหน้า", emoji: "🗝️" },
-  money: { label: "การเงิน", hint: "รายรับ รายจ่าย และโชคลาภ", emoji: "✨" },
+export const topics: Record<Topic, { label: string; hint: string }> = {
+  general: { label: "ดวงทั่วไป", hint: "ภาพรวมช่วงนี้ของคุณ" },
+  love: { label: "ความรัก", hint: "คนที่ใช่ คนที่ผ่านมา และหัวใจคุณ" },
+  work: { label: "การงาน", hint: "งาน การเรียน และเส้นทางข้างหน้า" },
+  money: { label: "การเงิน", hint: "รายรับ รายจ่าย และโชคลาภ" },
 };
 
 export const spreads: Record<SpreadKind, { label: string; hint: string; count: number }> = {
@@ -193,13 +195,16 @@ export const positions: Record<Position, { label: string; intro: string }> = {
 export const reading = {
   steps: {
     question: {
-      title: "อยากถามอะไรแม่มดมิสะ",
+      title: "อยากถามอะไร\u200bแม่มดมิสะ",
       subtitle: "พิมพ์คำถามที่อยู่ในใจให้ชัด ๆ หนึ่งเรื่อง แล้วไปเลือกไพ่กัน",
       label: "คำถามของคุณ",
       placeholder: "เช่น เขาคิดยังไงกับเรา หรือ ควรเปลี่ยนงานตอนนี้ไหม",
       topicLabel: "เรื่องที่ถาม",
       examplesLabel: "ไม่รู้จะถามยังไง ลองแบบนี้",
-      next: "ไปเลือกไพ่",
+      next: "ผนึกจดหมาย แล้วไปเลือกไพ่",
+      salutation: "ถึง แม่มดมิสะ",
+      signOff: "จาก ใครคนหนึ่งใต้แสงดาว",
+      sealing: "กำลังผนึกจดหมาย…",
     },
     spread: { title: "จะเปิดกี่ใบดี", subtitle: "1 ใบสำหรับคำตอบเร็ว 3 ใบสำหรับเรื่องราวเต็ม ๆ" },
     shuffle: { title: "กำลังสับไพ่…", subtitle: "หายใจลึก ๆ แล้วนึกถึงคำถามของคุณ", skip: "ข้าม" },
@@ -228,10 +233,10 @@ export const reading = {
 };
 
 export const ask = {
-  title: "แม่มดมิสะตอบคำถามของคุณ",
+  title: "แม่มดมิสะ\u200bตอบคำถามของคุณ",
   subtitle: "พิมพ์คำถามที่ยังค้างในใจ แม่มดมิสะจะตอบโดยอิงจากไพ่ที่คุณเพิ่งเปิด",
   witchName: "แม่มดมิสะ",
-  witchStatus: "กำลังอ่านไพ่ของคุณอยู่ใต้แสงจันทร์",
+  witchStatus: "กำลังอ่านไพ่ของคุณอยู่ใต้แสงดาว",
   /** First chat bubble from the witch. cardNames = Thai card names joined with " · ". */
   greeting: (cardNames: string) =>
     `สวัสดีจ้า ไพ่ที่เปิดได้คือ ${cardNames} เดี๋ยวมิสะอ่านให้นะ`,
@@ -266,12 +271,14 @@ export const share = {
   generating: "กำลังสร้างรูป…",
   done: "บันทึกรูปแล้ว",
   failed: "สร้างรูปไม่สำเร็จ ลองใหม่อีกครั้งนะ",
-  imageFooter: "เปิดไพ่ของคุณเองได้ที่ Pick a Card",
-  fileName: "pick-a-card.png",
+  imageFooter: "เปิดไพ่ของคุณเองได้ที่ Twinkle",
+  questionLabel: "คำถามในใจ",
+  summaryLabel: "แม่มดมิสะว่า",
+  fileName: "twinkle.png",
 };
 
 export const siamsi = {
-  metaTitle: "เซียมซี — Pick a Card",
+  metaTitle: "เซียมซี — Twinkle",
   intro: {
     eyebrow: "เซียมซี",
     title: "ตั้งจิต แล้วเขย่า",
@@ -312,4 +319,42 @@ export const siamsi = {
     travel: "การเดินทาง",
     lost: "ของหาย",
   } as Record<SiamsiTopic, string>,
+};
+
+export const daily = {
+  metaTitle: "ดวงรายวัน — Twinkle",
+  eyebrow: "ดวงรายวัน",
+  title: "ดวงวันนี้\u200bของคุณ",
+  subtitle: "เลือกวันที่คุณเกิด แล้วแม่มดมิสะจะอ่านดวงประจำวันให้ตามหลักทักษา เปลี่ยนใหม่ทุกเที่ยงคืน",
+  pickLabel: "คุณเกิดวันอะไร",
+  pickHint: "ไม่แน่ใจว่าเกิดวันไหน ดูจากวันที่ในบัตรประชาชนแล้วเทียบปฏิทินได้",
+  wedNightHint: "เกิดวันพุธหลัง 18:00 นับเป็นพุธกลางคืน (ราหู)",
+  todayLabel: (weekday: string, date: string) => `${weekday}ที่ ${date}`,
+  relationLabel: "วันนี้สำหรับคุณคือวัน",
+  overallLabel: "ภาพรวม",
+  levelLabel: (n: number) => `ระดับ ${n} จาก 5`,
+  topics: { overall: "ภาพรวม", love: "ความรัก", work: "การงาน", money: "การเงิน", health: "สุขภาพ" },
+  luckyNumberLabel: "เลขนำโชค",
+  luckyColorLabel: "สีเสื้อนำโชควันนี้",
+  avoidColorLabel: "สีที่ควรเลี่ยง",
+  luckyTimeLabel: "ช่วงเวลาดี",
+  adviceLabel: "มิสะฝากไว้",
+  change: "เปลี่ยนวันเกิด",
+  toColors: "ดูสีมงคลทั้งสัปดาห์",
+  toTarot: "อยากรู้ลึกกว่านี้ เปิดไพ่ถามมิสะ",
+  loading: "กำลังอ่านดวงวันนี้…",
+};
+
+export const colorsPage = {
+  metaTitle: "สีมงคลประจำวัน — Twinkle",
+  eyebrow: "สีมงคลประจำวัน",
+  title: "วันนี้ใส่สี\u200bอะไรดี",
+  subtitle: "สีเสื้อมงคลตามหลักทักษา เลือกสีตามเรื่องที่อยากเสริมในวันนี้ และเลี่ยงสีกาลกิณี",
+  todayBadge: "วันนี้",
+  dayPickerLabel: "เลือกวัน",
+  planetLabel: (planet: string) => `วันนี้เป็นวันของดาว${planet}`,
+  avoidTitle: "สีที่ควรเลี่ยง",
+  note: "สีมงคลเป็นความเชื่อเพื่อเสริมกำลังใจ ใส่สีที่ชอบแล้วมั่นใจก็ดีที่สุด",
+  toDaily: "ดูดวงวันนี้ตามวันเกิด",
+  loading: "กำลังดูว่าวันนี้วันอะไร…",
 };

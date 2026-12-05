@@ -110,3 +110,81 @@ motion → static final state, markup never branches on `useReducedMotion()`.
 | L4 | **About Misa** | M2 | Giant `about.wordmark` (font-gothic, outlined candy stroke via `-webkit-text-stroke`, aria-hidden) slides `x 8%→-8%` across the section pass. Left: eyebrow/h2 + body paragraphs with **word-by-word opacity reveal** (0.15→1 scrubbed, `["start 80%","end 50%"]`). Right: collage of the 3 `about.photos` (one tall + two small offset), each clip-path reveal `inset(100% 0 0 0)→inset(0)` + inner parallax `y ±40px`. |
 | L5 | **Values band** | M2 | night-900 band with a thin candy top hairline that draws `scaleX 0→1`; 3 columns stagger in (`y 40→0`, opacity, 0.12s), each with our own small inline SVG icon (moon / ribbon heart / key-sparkle) `scale .8→1, rotate -6°→0`. |
 | L6 | **Siamsi pill → full-bleed** | P2 | `#siamsi`. Photo panel `siamsiFeature.photo` grows from a pill: `clip-path: inset(calc((1-p)*22%) calc((1-p)*26%) round calc((1-p)*999px + p*24px))`, offset `["start end","start 20%"]`, image `scale 1.2→1`. Copy (eyebrow/h2/body/CTA → `/siamsi`) centred over scrim, rises in after p > 0.6. Smoke feel: 2 blurred candy/violet radial blobs drifting slowly (CSS). Reduced: final state. |
+
+## Landing v3 — no photos (supersedes the photo parts of Landing v2; user 2026-12-05)
+
+User: "remove the photos, they don't fit the content". Keep every v2 scene's **mechanics** (L1–L6) but replace each
+photo with on-brand art: RWS card faces (`getCard(id).image` via `next/image`), `CardBack`
+(`@/components/tarot/card-back`), `SiamsiCylinderArt` (`@/components/siamsi/cylinder-art`), `WitchAvatar`/`ChatBubble`
+look (`@/components/reading/ask/chat-bubble`, read-only), and our own inline SVG motifs (crescent moon with bow,
+4-point sparkle, small bat, ribbon). Panels: night-800/900 with violet/candy radial glows (`bg-moon-glow`) instead of
+photo scrims. No stock photos, no `public/img`.
+
+| # | Change |
+|---|---|
+| L1 hero | Visual = a large original SVG **crescent moon with a ribbon bow** + sparkles + glow halo, centred behind/right of the copy. Curtain mechanic becomes: a moon-glow disc (`clip-path: circle(18% at 70% 45%) → circle(150%)`) opens over a night-800→night-950 radial field while the moon scales `1→1.25` and drifts; sparkles parallax at 3 depths. Still **no cards / card-shaped objects** in the hero. Copy + 2 CTA buttons unchanged. |
+| L2 services rail | Card visual per `services[i].key`: tarot → fan of 3 RWS faces (major-17, major-19, major-02) slightly rotated; siamsi → `SiamsiCylinderArt`; daily → our SVG sun+moon; colors → 7 round colour swatches (token colours) arranged in an arc. Art sits on a night-800 panel with a radial candy/violet glow; counter-parallax applies to the art group. Soon cards: art desaturated (`opacity .45`), overlay label. |
+| L3 experience | Right column "photos" become 4 tall art panels (same sticky stack): `question` → a mini chat composer with a typed question bubble (`ask.suggestions.love[0]`) + witch avatar; `shuffle` → a stack of 5 `CardBack`s fanned; `reveal` → one RWS face (major-17) half-flipped next to a `CardBack`; `answer` → witch bubble with 3 typing dots + a short line from `ask.greeting` style. All decorative (`aria-hidden`). |
+| L4 about | Collage = the 3 RWS faces from `about.cards` (one tall, two smaller, slight rotations, clip reveal + parallax as before). |
+| L6 siamsi feature | The pill→full-bleed panel is a night-800 field with candy/violet smoke blobs; `SiamsiCylinderArt` (≈ 40svh tall) centred above the copy, with 3 sticks rising/jiggling via CSS when the panel is fully open. |
+
+## L1 v4 — hero "card sphere" (supersedes L1 v3 moon; user 2026-12-05)
+
+Reference pattern (look only, never copy assets/colours): topfolio "Hanoi" demo — a 3D field of many tiles drifting
+around the camera behind a huge centred headline. Ours: **tarot cards on the inside of a slowly turning 3D sphere**.
+
+- Scene: `sticky top-0 h-svh overflow-hidden` inside the existing pinned wrapper (keep the current pin media condition
+  and wrapper heights). Container `perspective: 900px` (CSS var, smaller on mobile). A `.sphere` (`transform-style:
+  preserve-3d`) holds ~36 cards (desktop) / ~20 (mobile: hide extras with CSS, same markup): mostly RWS faces
+  (`CARDS` from `@/content/cards`, pick a fixed, deterministic set — no `Math.random` at render, SSR must match) plus
+  ~6 `CardBack`s. Card i placed with `rotateY(θi) rotateX(φi) translateZ(-R)` (cards face the camera from the sphere's
+  inner surface; rows at φ ≈ -28°, -10°, 8°, 26°, θ spread with an offset per row so it reads as a scattered wall,
+  small per-card `rotateZ` ±6° jitter). Card width ≈ clamp(72px, 7.5vw, 128px), `rounded-[8px]`, aspect 480/820,
+  `next/image` `sizes="128px"`, `alt=""`, `loading` lazy except the ~8 nearest.
+- Motion: sphere idles with a continuous CSS `rotateY` (≈ 90s per turn, linear, infinite) on an inner element; an outer
+  element adds scroll-driven `rotateX 0→12°`, `scale 1→1.25`, and the copy drifts/fades out as in L1 (0.55→0.95).
+  Subtle pointer parallax on desktop (fine pointer only): outer `rotateY ±4°`, `rotateX ±3°` following the cursor via a
+  motion value with spring — **cards are never interactive**: `pointer-events: none`, `aria-hidden`, no hover states,
+  no drag, no "drag to rotate" hint.
+- Readability: a scrim layer ABOVE the sphere (sibling, not an ancestor — no filter/opacity on 3D ancestors):
+  radial night-950 vignette strongest behind the headline + bottom fade into the next section; far cards naturally
+  darker via a per-card overlay `::after` with `opacity` from depth (precomputed per card, not filter).
+- Copy: centred — eyebrow, huge h1 (font-display, `text-candy-gradient`, clamp(3rem, 9vw, 8rem)), subtitle, the two CTA
+  buttons (primary `ctaTarot`, secondary `ctaSiamsi`), scroll hint at the bottom. Line-rise on load as now.
+- Reduced motion: no idle rotation, no pointer parallax, static sphere. Short screens / mobile: same sphere (static
+  pin off), copy centred; 360px no overflow (scene `overflow: hidden`).
+- Performance: `will-change: transform` only on the rotating element; `backface-visibility: hidden` on cards; pause the
+  idle animation when the hero is off-screen (IntersectionObserver toggles `animation-play-state`).
+
+## Header G — liquid glass (supersedes N1 visual; behaviour kept; user 2026-12-05)
+
+Floating bar, not full-width: `fixed top-3 inset-x-3 md:top-4`, centred `max-w-5xl`, `rounded-full` (mobile `rounded-2xl`
+when menu open). Glass: `backdrop-filter: blur(18px) saturate(170%)` + `bg-night-900/35`, 1px border `bone-50/12`,
+inner top highlight (`inset 0 1px 0 bone-50/18`), soft inner bottom shade, faint candy→violet sheen gradient overlay
+(pseudo-element, 8% opacity) and an outer shadow `night-950/50`. **Liquid** feel: Chromium supports
+`backdrop-filter: url(#svg-filter)` — add an inline SVG filter (`feTurbulence` low frequency + `feDisplacementMap`
+scale ≈ 6–10) applied via `@supports` only where it renders, falling back to blur-only; plus a pointer-follow specular
+highlight (radial bone-50/10 at the cursor x inside the bar, fine pointer only). On scroll past 24px the bar slightly
+shrinks (`py` 10→6px, scale .985) and gets a bit more opaque; hide-on-scroll-down/show-on-up stays. Active nav link =
+glass "pill" (`bg-bone-50/10`) that slides between links with Motion `layoutId`. Mobile menu = a glass panel dropping
+from the bar (same material). Reduced motion: no slide/shrink animation, no specular follow.
+
+## Reveal rule — blur-in (user 2026-12-05)
+
+Every "fade in + rise" reveal (whileInView / scroll-scrubbed / step enter / stagger items) also **un-blurs**:
+`filter: blur(10px) → blur(0)` together with `opacity 0→1` and `y 16–40px → 0` (same duration/ease, blur finishes with
+opacity). Stagger children blur individually. Reduced motion: no blur, no movement.
+**Never** put the blur on an element that is (or contains) a preserve-3d scene — tarot flips, the hero card sphere,
+`TarotCard`, `CardBack` stacks in 3D — Chrome flattens 3D under `filter`. For those, blur a sibling text block only,
+or reveal with opacity/transform alone. After the animation ends the element must have **no** `filter` left
+(`filter: none`, not `blur(0px)`) so it doesn't create a stacking context/flatten anything later.
+
+## Footer, cursor, scroll (lead, 2026-12-05)
+- Footer (F3): hairline draw, twinkling sparkles, wordmark shimmer, plus 4 shooting stars (`.meteor`, CSS only, 9–14s cycles, staggered). All off under reduced motion.
+- Cursor: four-point star `public/cursor/star.svg` (hotspot 14 14), pink `star-hover.svg` on interactive elements; fine pointers only (rules at the end of `globals.css`). `CursorTrail` drops ≤14 tiny twinkles; off for touch and reduced motion.
+- Scroll: Lenis everywhere; programmatic smooth scrolls go through `smoothScrollTo()` from `shared/smooth-scroll.tsx` (never native `behavior: "smooth"`, which fights Lenis).
+
+## Mobile wave MB (2026-12-05)
+Brief: `tickets/MB-common.md`. Thai headings: `<Phrase>` (`shared/phrase.tsx`) + `​` break markers in copy;
+`h1–h3 { text-wrap: balance }`. Mobile dock (MB1) replaces the floating CTA below md. Playful touches must be
+scroll-driven or press-driven, transform/opacity only, and static under reduced motion. Desktop unchanged.

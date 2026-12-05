@@ -1,18 +1,68 @@
 @media (prefers-reduced-motion: no-preference) {
-  .word {
-    opacity: var(--word-opacity);
+  @media (min-width: 48rem) {
+    .word {
+      opacity: var(--word-opacity);
+    }
+
+    .chat {
+      clip-path: var(--chat-clip);
+    }
+
+    .dot {
+      animation: typing 1.2s var(--dot-delay) ease-in-out infinite;
+    }
+  }
+}
+
+@media (width < 48rem) {
+  .questionDots,
+  .replyDots {
+    opacity: 0;
   }
 
-  .chat {
-    clip-path: var(--chat-clip);
-  }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .question,
+    .reply {
+      opacity: 0;
+    }
 
-  .dot {
-    animation: typing 1.2s ease-in-out infinite;
+    .chat[data-in-view="true"] .questionDots {
+      animation: typing-bubble 680ms both;
+    }
+
+    .chat[data-in-view="true"] .replyDots {
+      animation: typing-bubble 850ms 840ms both;
+    }
+
+    .chat[data-in-view="true"] .dot {
+      animation: typing 520ms var(--dot-delay) ease-in-out 2;
+    }
+
+    .chat[data-in-view="true"] .replyDots .dot {
+      animation-delay: calc(840ms + var(--dot-delay));
+    }
+
+    .chat[data-in-view="true"] .question {
+      animation: show-message 350ms 620ms var(--ease-expo) both;
+    }
+
+    .chat[data-in-view="true"] .reply {
+      animation: show-message 350ms 1630ms var(--ease-expo) both;
+    }
   }
 }
 
 @keyframes typing {
   0%, 65%, 100% { transform: translateY(0); opacity: .55; }
   32% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes typing-bubble {
+  0%, 100% { opacity: 0; }
+  15%, 88% { opacity: 1; }
+}
+
+@keyframes show-message {
+  from { opacity: 0; transform: translateY(8px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
 }

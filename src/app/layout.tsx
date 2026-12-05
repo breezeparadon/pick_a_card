@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Chonburi, Mali, Pirata_One } from "next/font/google";
+import { CursorTrail } from "@/components/shared/cursor-trail";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { Toaster } from "@/components/ui/sonner";
 import { brand } from "@/content/site";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="th" className={`${mali.variable} ${chonburi.variable} ${pirata.variable}`}>
       <body className="min-h-svh overflow-x-clip">
         <SmoothScroll />
+        <CursorTrail />
         {children}
         <Toaster position="top-center" />
       </body>

@@ -1,6 +1,8 @@
-# DESIGN.md — Pick a Card (ดูดวงไพ่ทาโรต์)
+# DESIGN.md — Twinkle (ไพ่ทาโรต์ · เซียมซี · ดวงรายวัน ใต้แสงดาว)
 
 ## Brand idea
+Name: **Twinkle** (renamed from "Pick a Card", user 2026-12-05) — a twinkling star; ties to the tagline "ใต้แสงดาว".
+
 **Gothic cute.** A midnight room lit by a pink moon: velvet black-purple, candy-pink glow, lilac
 mist, little stars, bats, bows and crescent moons — spooky but *sweet*, never scary or gory.
 Tone of voice (Thai first): warm, playful, a little mysterious, never fatalistic. Readings
@@ -37,12 +39,19 @@ Gradients: `bg-moon-glow` (radial candy-400 → transparent), `text-candy-gradie
 **Don't:** new hex values in components, Tailwind default palette (`purple-500`, `pink-400`…),
 neon green, pure `#000`/`#fff`.
 
+## Anti-generic rules (user 2026-12-05: "no emoji, the site looks too AI")
+- **No emoji anywhere** in UI, copy, share images or metadata. Use our own SVG motifs or Lucide icons, sparingly.
+- Avoid the generated-site look: not every heading centred with gradient text; not every element a pill; not every
+  panel `rounded-3xl` + glow + blur. Prefer editorial structure — left-aligned grids, hairline rules, small-caps-like
+  labels, gothic numerals (`font-gothic`) for step/position numbers, card-frame double borders, generous asymmetric space.
+- Gradient text (`text-candy-gradient`) only for the landing hero headline.
+
 ## Typography (next/font/google, set in `layout.tsx`)
 
 | Role | Font | Tailwind | Use |
 |---|---|---|---|
 | Display (Thai + Latin) | **Chonburi** 400 | `font-display` | page/section headings, card names in Thai |
-| Gothic accent (Latin only) | **Pirata One** 400 | `font-gothic` | English card names, wordmark "Pick a Card", numerals |
+| Gothic accent (Latin only) | **Pirata One** 400 | `font-gothic` | English card names, wordmark "Twinkle", numerals |
 | Body (Thai + Latin) | **Mali** 400/500/600 | `font-sans` (default) | everything else |
 
 Scale: h1 `text-5xl md:text-7xl`, h2 `text-3xl md:text-5xl`, body `text-base md:text-lg`,
@@ -67,7 +76,7 @@ leading for Thai ≥ 1.6 on body. Never set Thai text in `font-gothic`.
 Card faces: Rider–Waite–Smith 1909 scans (public domain), `public/cards/rws/<card-id>.webp`,
 sources in `public/cards/rws/SOURCES.json`. The deck folder is swappable (`DECK_PATH` in
 `src/lib/config.ts`) so a custom hand-drawn deck can replace it later with the same file names.
-Credit line in the footer: "ภาพไพ่: Rider–Waite–Smith (1909) วาดโดย Pamela Colman Smith — สาธารณสมบัติ".
+No credit line in the UI (user 2026-12-05; scans are public domain). Sources stay in `public/cards/rws/SOURCES.json`.
 
 ## Motion
 See `docs/engineering/MOTION.md`. Feel: floaty, candle-flicker, cards with weight. Ease

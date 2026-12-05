@@ -1,5 +1,6 @@
 "use client";
 
+import { Phrase } from "@/components/shared/phrase";
 import { AnimatePresence, motion, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useRef } from "react";
 import { easeExpo, focusRing, primaryButton } from "@/components/reading/reading-ui";
@@ -47,7 +48,7 @@ export function SiamsiApp() {
     <section className="relative mx-auto w-full max-w-6xl px-4 pt-28 pb-16 text-center sm:px-6">
       <header className={styles.intro}>
         <div><p className="font-semibold text-violet-300">{siamsi.intro.eyebrow}</p></div>
-        <div><h1 className="mt-2 pb-1 font-display text-5xl leading-tight text-candy-gradient md:text-7xl">{siamsi.intro.title}</h1></div>
+        <div><h1 className="mt-2 pb-1 font-display text-[clamp(2rem,8vw,3rem)] leading-tight text-candy-gradient md:text-7xl"><Phrase text={siamsi.intro.title} /></h1></div>
         <div><p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-bone-300 md:text-lg">{siamsi.intro.subtitle}</p></div>
       </header>
 
@@ -70,7 +71,7 @@ export function SiamsiApp() {
           className={`relative mx-auto block h-full w-[min(48vw,245px)] touch-none select-none rounded-3xl ${focusRing}`}
         >
           <motion.div aria-hidden="true" className="pointer-events-none mx-auto h-full" style={{ rotate: shake.rotation, x: shake.x, y: shake.y, originY: 0.94 }}>
-            <CylinderArtwork className="mx-auto block h-full w-auto overflow-visible">
+            <CylinderArtwork className="mx-auto block h-full w-auto overflow-visible max-md:max-w-full">
               {Array.from({ length: stickCount }, (_, index) => <RattlingStick key={index} index={index} phase={shake.rattle} />)}
             </CylinderArtwork>
           </motion.div>

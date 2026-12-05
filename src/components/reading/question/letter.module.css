@@ -1,0 +1,17 @@
+.paper {
+  background-color: var(--color-bone-50);
+  background-image:
+    radial-gradient(ellipse at 35% 25%, transparent 35%, color-mix(in srgb, var(--color-candy-200) 24%, transparent)),
+    repeating-linear-gradient(115deg, transparent 0 5px, color-mix(in srgb, var(--color-bone-300) 13%, transparent) 6px, transparent 7px 13px),
+    repeating-linear-gradient(12deg, transparent 0 3px, color-mix(in srgb, var(--color-bone-300) 9%, transparent) 4px, transparent 5px 9px);
+}
+
+.lines {
+  --line-height: 2.1rem;
+  line-height: var(--line-height);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--line-height) - 1px),
+    color-mix(in srgb, var(--color-violet-300) 18%, transparent) calc(var(--line-height) - 1px) var(--line-height)
+  );
+}

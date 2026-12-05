@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { CardBack } from "@/components/tarot/card-back";
 import { reading } from "@/content/site";
 import { easeExpo, secondaryButton, subtitleClass } from "./reading-ui";
+import { revealMotion } from "./reveal-motion";
 
 const duration = 2.4;
 const times = [0, 0.17, 0.25, 0.34, 0.42, 0.51, 0.59, 0.68, 0.81, 0.94, 1];
@@ -23,7 +24,7 @@ export function ShuffleStep({ reduced, onDone }: { reduced: boolean; onDone: () 
 
   return (
     <>
-      <p className={subtitleClass}>{reading.steps.shuffle.subtitle}</p>
+      <motion.p className={subtitleClass} {...revealMotion(reduced)}>{reading.steps.shuffle.subtitle}</motion.p>
       <div aria-hidden="true" className="relative mx-auto mt-4 grid h-64 max-w-lg place-items-center overflow-clip motion-reduce:invisible">
         {Array.from({ length: 12 }, (_, index) => {
           const direction = index < 6 ? -1 : 1;
@@ -48,7 +49,7 @@ export function ShuffleStep({ reduced, onDone }: { reduced: boolean; onDone: () 
           );
         })}
       </div>
-      <button type="button" className={secondaryButton} onClick={onDone}>{reading.steps.shuffle.skip}</button>
+      <motion.button type="button" className={secondaryButton} onClick={onDone} {...revealMotion(reduced)}>{reading.steps.shuffle.skip}</motion.button>
     </>
   );
 }

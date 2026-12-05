@@ -5,7 +5,7 @@
   margin: 2rem auto 0;
 }
 
-.photo {
+.panel {
   aspect-ratio: 4 / 5;
   max-height: 32rem;
 }
@@ -51,18 +51,21 @@
       align-self: start;
     }
 
-    .frame {
+    .slot {
       position: sticky;
       top: 12svh;
+    }
+
+    .frame {
       transform: none;
       opacity: 1;
     }
 
-    .frame + .frame {
+    .slot + .slot {
       margin-top: 8svh;
     }
 
-    .photo {
+    .panel {
       height: 68svh;
       max-height: none;
       transform: scale(var(--stack-scale, 0.92));
@@ -71,6 +74,70 @@
 
     .dim {
       opacity: var(--stack-dim, 0);
+    }
+  }
+}
+
+.nextCard,
+.coverShade {
+  display: none;
+}
+
+@media (width < 48rem) {
+  .panel {
+    aspect-ratio: auto;
+    height: min(42svh, 20rem);
+    border: 0;
+    border-radius: 7px 7px 0 0;
+  }
+
+  .frame {
+    overflow: clip;
+    border: 1px solid color-mix(in srgb, var(--color-violet-300) 25%, transparent);
+    border-radius: 8px;
+    background: var(--color-night-800);
+  }
+
+  .frame > .flowCopy {
+    margin: 0;
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 500px) {
+    .track {
+      display: block;
+      isolation: isolate;
+      padding-bottom: 10svh;
+    }
+
+    .slot {
+      display: contents;
+    }
+
+    .frame {
+      position: sticky;
+      top: 88px; /* 12px top offset + 64px header + 12px gap */
+      transform: scale(var(--mobile-scale, 1));
+      transform-origin: top center;
+      opacity: 1;
+    }
+
+    .nextCard {
+      display: block;
+      height: 12svh;
+    }
+
+    .slot:last-child > .nextCard {
+      display: none;
+    }
+
+    .coverShade {
+      position: absolute;
+      inset: 0;
+      display: block;
+      background: var(--color-night-950);
+      opacity: var(--mobile-dim, 0);
+      pointer-events: none;
     }
   }
 }

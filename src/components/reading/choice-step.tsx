@@ -1,12 +1,13 @@
 import { motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { easeExpo, focusRing, subtitleClass } from "./reading-ui";
+import { revealMotion } from "./reveal-motion";
 
 export function ChoiceStep<Option extends string>({
   options, copy, subtitle, reduced, onChoose,
 }: {
   options: readonly Option[];
-  copy: Record<Option, { label: string; hint: string; emoji?: string }>;
+  copy: Record<Option, { label: string; hint: string }>;
   subtitle: string;
   reduced: boolean;
   onChoose: (option: Option) => void;
@@ -27,17 +28,14 @@ export function ChoiceStep<Option extends string>({
 
   return (
     <>
-      <p className={subtitleClass}>{subtitle}</p>
+      <motion.p className={subtitleClass} {...revealMotion(reduced)}>{subtitle}</motion.p>
       <div className="mx-auto mt-8 grid max-w-2xl gap-3 sm:grid-cols-2 sm:gap-4">
         {options.map((option, index) => {
-          const { label, hint, emoji } = copy[option];
+          const { label, hint } = copy[option];
           return (
             <motion.div
               key={option}
-              initial={reduced ? false : { y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : index * 0.05, ease: easeExpo }}
-              className="motion-reduce:transform-none! motion-reduce:opacity-100!"
+              {...revealMotion(reduced, index * 0.05)}
             >
               <button
                 type="button"
@@ -46,7 +44,6 @@ export function ChoiceStep<Option extends string>({
                 onClick={() => choose(option)}
                 className={`relative grid h-full w-full gap-2 rounded-3xl border border-night-700 bg-night-800/80 p-5 text-start backdrop-blur hover:border-candy-400 hover:shadow-lg hover:shadow-candy-400/20 focus-visible:border-candy-400 focus-visible:shadow-lg focus-visible:shadow-candy-400/20 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-expo motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 aria-pressed:border-candy-400 ${focusRing}`}
               >
-                {emoji && <span aria-hidden="true" className="text-2xl">{emoji}</span>}
                 <span className="font-display text-xl text-bone-50">{label}</span>
                 <span className="leading-relaxed text-bone-300">{hint}</span>
                 {selected === option && <SparkleBurst />}

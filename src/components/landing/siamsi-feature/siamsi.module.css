@@ -1,3 +1,17 @@
+.panel {
+  --art-height: min(40svh, 24rem);
+  --art-top: 1.5rem;
+}
+
+.art {
+  top: var(--art-top);
+  height: var(--art-height);
+}
+
+.copy {
+  padding-top: calc(var(--art-top) + var(--art-height) + 0.5rem);
+}
+
 .candySmoke {
   background: radial-gradient(ellipse, color-mix(in srgb, var(--color-candy-400) 22%, transparent), transparent 70%);
 }
@@ -21,12 +35,28 @@
     clip-path: var(--siamsi-clip);
   }
 
-  .photo {
+  .art {
     transform: scale(var(--siamsi-scale, 1));
+  }
+
+  /* The shared SVG renders the three stick groups before the rim details. */
+  .art[data-open="true"] > svg > g:nth-of-type(-n + 3) {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: rise-and-jiggle 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .art[data-open="true"] > svg > g:nth-of-type(2) {
+    animation-delay: 75ms;
+  }
+
+  .art[data-open="true"] > svg > g:nth-of-type(3) {
+    animation-delay: 150ms;
   }
 
   .copy {
     opacity: var(--siamsi-opacity, 1);
+    filter: var(--siamsi-filter, none);
     transform: translateY(var(--siamsi-y, 0px));
     pointer-events: var(--siamsi-pointer, auto);
   }
@@ -37,8 +67,31 @@
 
   .copy:focus-within {
     opacity: 1;
+    filter: none;
     transform: none;
     pointer-events: auto;
+  }
+}
+
+@keyframes rise-and-jiggle {
+  0%, 100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  35% {
+    translate: 0 -22%;
+    rotate: -7deg;
+  }
+
+  60% {
+    translate: 0 -13%;
+    rotate: 5deg;
+  }
+
+  80% {
+    translate: 0 -5%;
+    rotate: -2deg;
   }
 }
 
@@ -49,5 +102,19 @@
 
   to {
     transform: translate(12%, -12%) scale(1.15);
+  }
+}
+
+@media (width < 48rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .backdrop {
+    clip-path: var(--siamsi-clip, inset(0));
+  }
+
+  .art {
+    transform: scale(var(--siamsi-scale, 1));
+  }
+
+  .panel:focus-within .backdrop {
+    clip-path: none;
   }
 }

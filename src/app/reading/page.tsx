@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FreshOnReturn } from "@/components/shared/fresh-on-return";
 import { ReadingApp } from "@/components/reading/reading-app";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
@@ -15,7 +16,7 @@ export default function ReadingPage() {
       <SiteHeader />
       <main className="relative z-10 min-h-svh overflow-x-clip bg-night-950">
         <Starfield />
-        <ReadingApp />
+        <FreshOnReturn><ReadingApp /></FreshOnReturn>
       </main>
       <SiteFooter />
     </>

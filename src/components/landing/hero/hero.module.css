@@ -1,10 +1,190 @@
-.shade {
-  opacity: 0;
+.perspective {
+  --sphere-perspective: 520px;
+  --sphere-radius: clamp(230px, 62vw, 365px);
+  perspective: var(--sphere-perspective);
+  background: radial-gradient(ellipse at center, var(--color-night-700), var(--color-night-950) 78%);
+}
+
+.tilt,
+.sphere {
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(72px, 7.5vw, 128px);
+  aspect-ratio: 480 / 820;
+  translate: -50% -50%;
+  transform: rotateY(var(--card-angle)) rotateX(var(--card-tilt))
+    translateZ(calc(-1 * var(--sphere-radius))) rotateZ(var(--card-roll));
+  backface-visibility: hidden;
+  border-radius: 8px;
+  background: var(--color-night-900);
+}
+
+.card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-night-950);
+  opacity: var(--card-shade);
+  content: "";
+}
+
+.desktopCard {
+  display: none;
+}
+
+/* Mobile ring (CardRing). Hidden on md+, where the sphere is used. */
+.ringCard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: none;
+  width: var(--ring-card, min(17vw, 9.5svh));
+  aspect-ratio: 480 / 820;
+  translate: -50% -50%;
+  transform-style: preserve-3d;
+  transform: translateY(var(--ring-y, 0px)) rotateY(var(--ring-angle)) translateZ(var(--ring-radius, min(44vw, 26svh))) rotateZ(var(--card-roll));
+}
+
+.ringFace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-night-900);
+  box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--color-violet-500) 70%, transparent);
+  backface-visibility: hidden;
+}
+
+.ringBack {
+  transform: rotateY(180deg);
+}
+
+/* Background, not content: dim every face so the hero copy always wins. */
+.ringFace::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-night-950);
+  opacity: 0.5;
+  content: "";
+}
+
+.ringBack::after {
+  opacity: 0.4;
+}
+
+.scrim {
+  background:
+    linear-gradient(to top, var(--color-night-950), transparent 34%),
+    radial-gradient(
+      ellipse at center,
+      color-mix(in oklab, var(--color-night-950) 97%, transparent) 8%,
+      color-mix(in oklab, var(--color-night-950) 82%, transparent) 32%,
+      color-mix(in oklab, var(--color-night-950) 20%, transparent) 67%,
+      transparent 85%
+    );
+}
+
+@media (width < 768px) {
+  .perspective {
+    --sphere-perspective: 640px;
+    --sphere-radius: clamp(175px, 51vw, 330px);
+  }
+
+  /* Mobile: the card ring is pure background, centred behind the copy. */
+  .tilt {
+    inset-block: 0;
+  }
+
+  /* Mobile hero = exactly one visible screen (svh, so the URL bar never hides part of it).
+     Padding only clears the fixed header and the dock; the ring fills the rest. */
+  .frame {
+    min-height: 0;
+    height: 100svh;
+    padding-top: calc(4.5rem + env(safe-area-inset-top));
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  .card {
+    display: none;
+  }
+
+  .ringCard {
+    display: block;
+  }
+
+  /* Seen from slightly above, so the ring reads as an ellipse around the upper half. */
+  .tilt {
+    transform: rotateX(-34deg);
+  }
+
+  .scrim {
+    background:
+      linear-gradient(to top, var(--color-night-950), transparent 24%),
+      radial-gradient(
+        ellipse 80% 30% at 50% 46%,
+        color-mix(in oklab, var(--color-night-950) 62%, transparent),
+        color-mix(in oklab, var(--color-night-950) 38%, transparent) 55%,
+        transparent 100%
+      );
+  }
+
+  .actions > a {
+    justify-content: center;
+  }
+}
+
+@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+  .tilt {
+    transform: rotateX(calc(-34deg + var(--mobile-pitch, 0deg))) rotateY(var(--mobile-yaw, 0deg))
+      scale(var(--mobile-scale, 1));
+  }
+
+  .dragSurface + .copy {
+    pointer-events: none;
+  }
+
+  .actions > a {
+    pointer-events: auto;
+    transition: transform 180ms var(--ease-expo);
+  }
+
+  .actions > a:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (min-width: 768px) {
+  .perspective {
+    --sphere-perspective: 900px;
+    --sphere-radius: clamp(365px, 36vw, 620px);
+  }
+
+  .desktopCard {
+    display: block;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .titleLine {
-    animation: rise 0.72s var(--ease-expo) backwards;
+    animation: blur-rise 0.72s var(--ease-expo) backwards;
+  }
+}
+
+@media (width < 768px) and (prefers-reduced-motion: no-preference),
+  (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .sphere {
+    will-change: transform;
+    animation: orbit 90s linear infinite paused;
+  }
+
+  .frame[data-visible="true"] .sphere {
+    animation-play-state: running;
   }
 }
 
@@ -17,19 +197,11 @@
     position: sticky;
     top: 0;
     height: 100svh;
-    padding-bottom: 16svh;
   }
 
-  .curtain {
-    clip-path: var(--curtain, inset(10% 14% round 28px));
-  }
-
-  .photo {
-    transform: scale(var(--photo-scale, 1.15));
-  }
-
-  .shade {
-    opacity: var(--shade, 0);
+  .tilt {
+    transform: rotateX(calc(var(--sphere-pitch, 0deg) + var(--pointer-pitch, 0deg)))
+      rotateY(var(--pointer-yaw, 0deg)) scale(var(--sphere-scale, 1));
   }
 
   .copy:not(:focus-within) {
@@ -43,7 +215,21 @@
   }
 }
 
-@keyframes rise {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+@keyframes orbit {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+@keyframes blur-rise {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+    filter: blur(10px);
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: none;
+  }
 }

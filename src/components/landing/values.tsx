@@ -1,3 +1,4 @@
+import { Phrase } from "@/components/shared/phrase";
 import { landing } from "@/content/site";
 import { ValueCard, ValuesHairline } from "./values/values-motion";
 
@@ -20,10 +21,10 @@ export function Values() {
     <section aria-labelledby="values-title" className="relative bg-night-900 px-6 py-14 md:py-20">
       <ValuesHairline />
       <div className="mx-auto max-w-6xl">
-        <h2 id="values-title" className="text-center font-display text-3xl leading-snug text-bone-50 md:text-5xl">
-          {values.title}
+        <h2 id="values-title" className="text-center font-display text-[clamp(1.5rem,7vw,1.875rem)] leading-snug text-bone-50 md:text-5xl">
+          <Phrase text={values.title} />
         </h2>
-        <ul role="list" className="mt-9 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-10">
+        <ul role="list" className="mt-6 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-3 md:gap-10">
           {values.items.map((item, index) => (
             <ValueCard
               key={item.title}
@@ -34,8 +35,8 @@ export function Values() {
                 </svg>
               }
             >
-              <h3 className="font-display text-xl leading-snug text-bone-50">{item.title}</h3>
-              <p className="mt-2 leading-relaxed text-bone-300">{item.body}</p>
+              <h3 className="font-display text-[clamp(0.875rem,4vw,1.125rem)] leading-snug md:text-xl text-bone-50"><Phrase text={item.title} /></h3>
+              <p className="mt-1 text-sm leading-relaxed md:mt-2 md:text-base text-bone-300">{item.body}</p>
             </ValueCard>
           ))}
         </ul>

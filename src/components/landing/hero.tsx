@@ -1,20 +1,19 @@
 import { ChevronDown } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { photos } from "@/content/photos";
+import { Phrase } from "@/components/shared/phrase";
 import { landing } from "@/content/site";
+import { CardSphere } from "./hero/card-sphere";
 import { HeroScene } from "./hero/hero-scene";
 import styles from "./hero/hero.module.css";
 import { focusRing, ReadingLink } from "./reading-link";
 
 export function Hero() {
   const { eyebrow, title, subtitle, ctaTarot, ctaSiamsi, scrollHint } = landing.hero;
-  const photo = photos.heroTarotCandle;
 
   return (
     <section aria-labelledby="hero-title" className="bg-night-950">
       <HeroScene
-        photo={<Image src={photo.src} alt={photo.alt} fill preload sizes="100vw" className="object-cover" />}
+        cards={<CardSphere />}
         hint={
           <p className="flex flex-col items-center gap-1 text-xs text-bone-50">
             {scrollHint}
@@ -22,19 +21,19 @@ export function Hero() {
           </p>
         }
       >
-        <div className="max-w-xl">
-          <p className="mb-3 text-sm font-semibold text-violet-300">{eyebrow}</p>
-          <h1 id="hero-title" className="font-display text-5xl leading-tight md:text-7xl">
+        <div className="mx-auto">
+          <p className="mb-3 text-sm font-semibold text-violet-300"><Phrase text={eyebrow} /></p>
+          <h1 id="hero-title" className="font-display text-[clamp(2.5rem,11vw,5rem)] leading-tight md:text-[clamp(3rem,9vw,8rem)]">
             {title.split(" ").map((line, index) => (
               <span key={line} className="block overflow-hidden">
                 <span className={`inline-block text-candy-gradient ${styles.titleLine}`} style={{ animationDelay: `${index * 80}ms` }}>
-                  {line}
+                  <Phrase text={line} />
                 </span>{" "}
               </span>
             ))}
           </h1>
-          <p className="mt-4 max-w-lg leading-relaxed text-bone-50 md:text-lg">{subtitle}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <p className="mx-auto mt-4 max-w-lg leading-relaxed text-bone-50 md:text-lg">{subtitle}</p>
+          <div className={`mx-auto mt-6 flex max-sm:max-w-xs max-sm:flex-col flex-wrap justify-center gap-3 ${styles.actions}`}>
             <ReadingLink>{ctaTarot}</ReadingLink>
             <Link
               href="/siamsi"

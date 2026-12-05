@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, LoaderCircle } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { toast } from "sonner";
@@ -9,12 +10,18 @@ import type { DrawnCard, Topic } from "@/content/types";
 import { downloadFile } from "./share/download";
 import { ShareImage, SHARE_HEIGHT, SHARE_WIDTH } from "./share-image";
 
+import { viewportReveal } from "./reveal-motion";
+
 export interface ShareButtonProps {
+  question: string;
+  /** Misa's answer; the image falls back to the card's advice without it. */
+  summary?: string;
   topic: Topic;
   drawn: DrawnCard[];
 }
 
-export function ShareButton({ topic, drawn }: ShareButtonProps) {
+export function ShareButton({ question, summary, topic, drawn }: ShareButtonProps) {
+  const reduced = !!useReducedMotion();
   const [busy, setBusy] = useState(false);
   const [capturing, setCapturing] = useState(false);
   const container = useRef<HTMLDivElement>(null);
@@ -78,7 +85,8 @@ export function ShareButton({ topic, drawn }: ShareButtonProps) {
 
   return (
     <>
-      <button
+      <motion.button
+        {...viewportReveal(reduced)}
         type="button"
         onClick={save}
         disabled={busy}
@@ -87,10 +95,10 @@ export function ShareButton({ topic, drawn }: ShareButtonProps) {
       >
         <Icon aria-hidden="true" className={busy ? "size-4 shrink-0 motion-safe:animate-spin" : "size-4 shrink-0"} />
         {busy ? share.generating : share.button}
-      </button>
+      </motion.button>
       {capturing && (
         <div ref={container} aria-hidden="true" className="pointer-events-none fixed top-0 left-[-10000px]">
-          <ShareImage topic={topic} drawn={drawn} />
+          <ShareImage question={question} summary={summary} topic={topic} drawn={drawn} />
         </div>
       )}
     </>

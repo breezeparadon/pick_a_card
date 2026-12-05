@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: no-preference) {
+  .moonFill {
+    animation: fill-moon 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes fill-moon {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (width < 48rem) {
+  .note {
+    padding-bottom: 1.5rem;
+    color: var(--color-night-950);
+    background-color: var(--color-bone-50);
+    background-image:
+      radial-gradient(ellipse at 35% 25%, transparent 35%, color-mix(in srgb, var(--color-candy-200) 24%, transparent)),
+      repeating-linear-gradient(115deg, transparent 0 5px, color-mix(in srgb, var(--color-bone-300) 13%, transparent) 6px, transparent 7px 13px);
+    clip-path: polygon(
+      0 0, 100% 0, 100% calc(100% - 4px),
+      94% 100%, 87% calc(100% - 3px), 79% 100%, 70% calc(100% - 5px),
+      61% calc(100% - 1px), 53% calc(100% - 4px), 44% 100%,
+      34% calc(100% - 5px), 24% 100%, 16% calc(100% - 3px),
+      7% 100%, 0 calc(100% - 5px)
+    );
+  }
+}
+
+@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+  [data-in-view="false"] .moonFill {
+    clip-path: inset(100% 0 0);
+    animation: none;
+  }
+}

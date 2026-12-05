@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useScroll } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/content/site";
 import { ReadingLink } from "./reading-link";
+import { blurIn, revealEase } from "./reveal";
 
 export function FloatingCta() {
   const { scrollY } = useScroll();
@@ -51,11 +52,16 @@ export function FloatingCta() {
       <AnimatePresence>
         {visible && (
           <motion.div
-            className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 rounded-full shadow-lg shadow-night-950/80 motion-reduce:transform-none!"
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 20, opacity: 0, pointerEvents: "none" }}
-            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 hidden rounded-full shadow-lg shadow-night-950/80 motion-reduce:transform-none! motion-reduce:filter-none! md:block"
+            initial={{ ...blurIn.hidden, y: 20, opacity: 0 }}
+            animate={{ ...blurIn.visible, y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, ease: revealEase }}
+            exit={{
+              y: 20,
+              opacity: 0,
+              pointerEvents: "none",
+              transition: { type: "spring", stiffness: 260, damping: 24 },
+            }}
           >
             <ReadingLink>{nav.start}</ReadingLink>
           </motion.div>

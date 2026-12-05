@@ -3,7 +3,8 @@ import { useEffect, useRef } from "react";
 import { TarotCard } from "@/components/tarot/tarot-card";
 import { positions, reading } from "@/content/site";
 import type { DrawnCard } from "@/content/types";
-import { easeExpo, focusRing, orientationChip, primaryButton, secondaryButton, subtitleClass } from "./reading-ui";
+import { focusRing, orientationChip, primaryButton, secondaryButton, subtitleClass } from "./reading-ui";
+import { revealMotion } from "./reveal-motion";
 
 const copy = reading.steps.reveal;
 
@@ -33,7 +34,7 @@ export function RevealStep({
 
   return (
     <>
-      <p className={subtitleClass}>{copy.tapToFlip}</p>
+      <motion.p className={subtitleClass} {...revealMotion(reduced)}>{copy.tapToFlip}</motion.p>
       <div className="mx-auto mt-8 flex max-w-3xl items-start justify-center gap-2 sm:gap-6">
         {drawn.map(({ card, position, reversed }, index) => {
           const faceUp = flipped[index];
@@ -54,9 +55,7 @@ export function RevealStep({
                 {faceUp && (
                   <motion.div
                     className="mt-3 space-y-1 wrap-break-word"
-                    initial={reduced ? false : { opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: reduced ? 0 : 0.35, duration: reduced ? 0 : 0.45, ease: easeExpo }}
+                    {...revealMotion(reduced, 0.35)}
                   >
                     <p className="font-display leading-snug text-bone-50 sm:text-xl">{card.nameTh}</p>
                     <p lang="en" className="font-gothic text-lg leading-tight text-violet-300 sm:text-2xl">{card.nameEn}</p>
@@ -68,7 +67,7 @@ export function RevealStep({
           );
         })}
       </div>
-      <div className="mt-6 flex justify-center gap-3">
+      <motion.div className="mt-6 flex justify-center gap-3" {...revealMotion(reduced)}>
         <button
           type="button"
           onClick={revealAll}
@@ -81,15 +80,13 @@ export function RevealStep({
           <motion.button
             type="button"
             className={primaryButton}
-            initial={reduced ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduced ? 0 : 0.45, ease: easeExpo }}
+            {...revealMotion(reduced)}
             onClick={onNext}
           >
             {reading.next}
           </motion.button>
         )}
-      </div>
+      </motion.div>
       <p role="status" className="sr-only">{allFlipped ? reading.next : ""}</p>
     </>
   );

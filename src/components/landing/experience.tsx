@@ -1,6 +1,6 @@
-import Image from "next/image";
-import { photos } from "@/content/photos";
+import { Phrase } from "@/components/shared/phrase";
 import { landing } from "@/content/site";
+import { ExperienceArt } from "./experience/experience-art";
 import { ExperienceStack } from "./experience/experience-stack";
 import { ReadingLink } from "./reading-link";
 
@@ -13,23 +13,15 @@ export function Experience() {
         heading={
           <>
             <p className="mb-3 text-sm font-semibold text-violet-300">{eyebrow}</p>
-            <h2 id="how-title" className="font-display text-3xl leading-tight text-bone-50 md:text-5xl">
-              {title}
+            <h2 id="how-title" className="font-display text-[clamp(1.5rem,7vw,1.875rem)] leading-tight text-bone-50 md:text-5xl">
+              <Phrase text={title} />
             </h2>
           </>
         }
-        frames={items.map(({ title, body, photo }) => ({
+        frames={items.map(({ title, body, art }) => ({
           title,
           body,
-          image: (
-            <Image
-              src={photos[photo].src}
-              alt={photos[photo].alt}
-              fill
-              sizes="(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) min(53svh, calc((100vw - 128px) / 2), 512px), (min-width: 768px) 640px, min(640px, calc(100vw - 40px))"
-              className="object-cover"
-            />
-          ),
+          art: <ExperienceArt kind={art} />,
         }))}
         cta={<ReadingLink>{cta}</ReadingLink>}
       />

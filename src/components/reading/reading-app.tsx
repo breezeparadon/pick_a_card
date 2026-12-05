@@ -1,5 +1,6 @@
 "use client";
 
+import { Phrase } from "@/components/shared/phrase";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { useEffect, useReducer, useRef, type ReactNode } from "react";
 import { reading, spreads } from "@/content/site";
@@ -12,6 +13,7 @@ import { RevealStep } from "./reveal-step";
 import { ResultStep } from "./result-step";
 import { ShuffleStep } from "./shuffle-step";
 import { easeExpo, secondaryButton } from "./reading-ui";
+import { revealMotion, revealStart, revealEnd } from "./reveal-motion";
 
 type Setup = QuestionDraft & { spread: SpreadKind; deck: CardId[] };
 type Completed = Setup & { picked: number[]; drawn: DrawnCard[]; flipped: boolean[] };
@@ -73,17 +75,20 @@ function reducer(state: State, action: Action): State {
 const spreadOptions = ["one", "three"] as const;
 
 function StepFrame({
-  title, question, children, moveFocus, reduced, onBack,
+  title, question, children, moveFocus, reduced, step, onBack,
 }: {
   title: string;
   question?: string;
   children: ReactNode;
   moveFocus: boolean;
   reduced: boolean;
+  step: State["step"];
   onBack?: () => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const isPresent = useIsPresent();
+  const enters = !reduced && (step !== "question" || moveFocus);
+  const containsCards = step !== "question" && step !== "spread";
 
   useEffect(() => {
     if (!moveFocus) return;
@@ -95,21 +100,25 @@ function StepFrame({
   return (
     <motion.div
       inert={!isPresent}
-      initial={reduced ? false : { opacity: 0, y: 24, filter: "blur(0px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      exit={reduced ? undefined : { opacity: 0, y: -16, filter: "blur(4px)" }}
+      initial={enters ? (containsCards ? { opacity: 0, y: 24 } : revealStart(24)) : false}
+      animate={containsCards ? { opacity: 1, y: 0 } : revealEnd}
+      exit={reduced ? undefined : { opacity: 0, y: -16, ...(containsCards ? {} : { filter: "blur(4px)" }) }}
       transition={{ duration: reduced ? 0 : 0.45, ease: easeExpo }}
     >
-      <h1 ref={heading} tabIndex={-1} className="outline-none font-display text-5xl leading-tight text-candy-gradient md:text-7xl">
-        {title}
-      </h1>
+      <motion.h1 ref={heading} tabIndex={-1} className={step === "question"
+        ? "mx-auto max-w-2xl text-start font-display text-[clamp(2rem,8vw,3rem)] leading-tight text-bone-50 outline-none md:text-5xl"
+        : "outline-none font-display text-[clamp(2rem,8vw,3rem)] leading-tight text-candy-gradient md:text-7xl"}
+        {...(containsCards ? revealMotion(reduced) : {})}
+      >
+        <Phrase text={title} />
+      </motion.h1>
       {question && (
-        <p className="mx-auto mt-3 line-clamp-2 max-w-xl whitespace-pre-line wrap-anywhere text-sm leading-relaxed text-bone-300">
-          <span aria-hidden="true">☾ </span>{question}
-        </p>
+        <motion.p className="mx-auto mt-3 line-clamp-2 max-w-xl whitespace-pre-line wrap-anywhere text-sm leading-relaxed text-bone-300" {...(containsCards ? revealMotion(reduced) : {})}>
+          {question}
+        </motion.p>
       )}
       {children}
-      {onBack && <button type="button" className={`mt-8 ${secondaryButton}`} onClick={onBack}>{reading.back}</button>}
+      {onBack && <motion.button type="button" className={`mt-8 ${secondaryButton}`} onClick={onBack} {...(containsCards ? revealMotion(reduced) : {})}>{reading.back}</motion.button>}
     </motion.div>
   );
 }
@@ -191,9 +200,9 @@ export function ReadingApp() {
 
   return (
     <section className="relative mx-auto w-full max-w-6xl px-4 pt-28 pb-16 text-center sm:px-6">
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait">
         <StepFrame
-          key={state.step} title={reading.steps[state.step].title}
+          key={state.step} step={state.step} title={reading.steps[state.step].title}
           question={state.step !== "question" && state.step !== "result" ? state.question.trim() : undefined}
           moveFocus={state.step !== "question" || !!state.returning} reduced={reduced}
           onBack={state.step === "question" ? undefined : back}

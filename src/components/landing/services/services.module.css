@@ -20,9 +20,73 @@
   width: min(78vw, 24rem);
 }
 
-.photo {
+.glow {
   position: absolute;
   inset: 0;
+  background:
+    radial-gradient(ellipse at 40% 42%, color-mix(in srgb, var(--color-candy-400) 22%, transparent), transparent 58%),
+    radial-gradient(ellipse at 65% 48%, color-mix(in srgb, var(--color-violet-500) 30%, transparent), transparent 66%);
+}
+
+.art {
+  position: absolute;
+  inset: 12% 0 20%;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.indicator {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-violet-300);
+}
+
+button[aria-current="true"] .indicator {
+  background: var(--color-candy-400);
+  transform: scaleX(2.75);
+}
+
+@media (width < 768px) {
+  .viewport {
+    margin-inline: -1.25rem;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track {
+    gap: 0.75rem;
+    padding-inline: 9vw;
+  }
+
+  .card {
+    width: 82vw;
+    scroll-snap-align: center;
+  }
+}
+
+@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+  .card > :first-child,
+  .art {
+    --service-distance: max(var(--service-offset, 0), calc(-1 * var(--service-offset, 0)));
+  }
+
+  .card > :first-child {
+    transform: scale(calc(1 - 0.08 * var(--service-distance)));
+  }
+
+  .art {
+    transform: translateY(calc(-8px * (1 - var(--service-distance)))) rotate(calc(-5deg * var(--service-offset, 0)));
+  }
+
+  .indicator {
+    transition: transform 200ms var(--ease-expo);
+  }
 }
 
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
@@ -42,7 +106,7 @@
   .viewport {
     overflow: clip;
     scroll-snap-type: none;
-    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--color-night-950) 2.5rem, var(--color-night-950) calc(100% - 2.5rem), transparent);
   }
 
   .track {
@@ -53,8 +117,7 @@
     width: min(32vw, 48svh, 25rem);
   }
 
-  .photo {
-    inset-inline: -5%;
-    transform: translateX(var(--service-photo-x, 4%));
+  .art {
+    transform: translateX(var(--service-art-x, 4%));
   }
 }

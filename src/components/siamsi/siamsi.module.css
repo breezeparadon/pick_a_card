@@ -1,6 +1,15 @@
-@keyframes rise {
-  from { transform: translateY(105%); }
-  to { transform: translateY(0); }
+@keyframes blur-rise {
+  from {
+    transform: translateY(105%);
+    opacity: 0;
+    filter: blur(10px);
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: none;
+  }
 }
 
 @keyframes float-in {
@@ -14,7 +23,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .intro > div { overflow: hidden; }
-  .intro > div > * { animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .intro > div > * { animation: blur-rise 0.8s var(--ease-expo) backwards; }
   .intro > div:nth-child(2) > * { animation-delay: 0.08s; }
   .intro > div:nth-child(3) > * { animation-delay: 0.16s; }
   .arrival { animation: float-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }

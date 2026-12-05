@@ -66,3 +66,32 @@ export interface SiamsiStick {
 }
 
 export type ServiceKey = "tarot" | "siamsi" | "daily" | "colors";
+
+/* ---------- ทักษา (daily horoscope + lucky colours) ---------- */
+
+/** Planet of each Thai birth day. "rahu" = Wednesday night (พุธกลางคืน). */
+export type Planet = "sun" | "moon" | "mars" | "mercury" | "jupiter" | "venus" | "saturn" | "rahu";
+/** Birth-day choice (8 options: Wednesday is split into day/night). */
+export type BirthDay = "sun" | "mon" | "tue" | "wed" | "wedNight" | "thu" | "fri" | "sat";
+/** ทักษา roles, in ring order starting from the owner planet. */
+export type TaksaRole = "boriwan" | "ayu" | "det" | "si" | "mula" | "utsaha" | "montri" | "kalakini";
+
+export type DailyLevel = 1 | 2 | 3 | 4 | 5;
+export type DailyTopic = "overall" | "love" | "work" | "money" | "health";
+export const DAILY_TOPICS: readonly DailyTopic[] = ["overall", "love", "work", "money", "health"] as const;
+
+/** A garment colour for the lucky-colour feature. `hex` lives in content (real cloth colours, not brand tokens). */
+export interface LuckyColor {
+  name: string;
+  hex: string;
+}
+
+/** Pre-written sentence pools for the daily horoscope (ticket R6). The generator picks deterministically per day. */
+export interface DailyPools {
+  /** ≥ 6 sentences per topic per level (1 = tough day … 5 = excellent). Each 1–2 Thai sentences. */
+  topics: Record<DailyTopic, Record<DailyLevel, string[]>>;
+  /** ≥ 6 pieces of one-sentence advice from Misa per level. */
+  advice: Record<DailyLevel, string[]>;
+  /** One short line per ทักษา role: what it means that today's planet plays this role for you. */
+  relation: Record<TaksaRole, string>;
+}

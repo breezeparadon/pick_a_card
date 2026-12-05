@@ -4,6 +4,7 @@ import { CardBack } from "@/components/tarot/card-back";
 import { positions, reading } from "@/content/site";
 import type { CardId, SpreadKind } from "@/content/types";
 import { cardSpring, focusRing, spreadPositions, subtitleClass } from "./reading-ui";
+import { revealMotion } from "./reveal-motion";
 
 const BackArt = memo(CardBack);
 
@@ -117,9 +118,9 @@ export function PickStep({
           );
         })}
       </div>
-      <p id={headingId} className={subtitleClass}>
+      <motion.p id={headingId} className={subtitleClass} {...revealMotion(reduced)}>
         {spread === "one" ? reading.steps.pick.subtitleOne : reading.steps.pick.subtitleThree}
-      </p>
+      </motion.p>
       <p className="mt-2 text-sm text-bone-300 lg:hidden">{reading.steps.pick.scrollHint}</p>
       <p ref={progress} aria-live="polite" aria-atomic="true" tabIndex={-1} className="mt-2 text-sm text-candy-200">
         {reading.steps.pick.picked(picked.length, slots.length)}

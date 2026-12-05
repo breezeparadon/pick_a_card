@@ -12,12 +12,46 @@
     opacity: var(--phrase-opacity, 1);
   }
 
-  .frame {
-    clip-path: var(--photo-clip, inset(0));
+  .face {
+    clip-path: var(--card-clip, inset(0));
   }
 
-  .photo {
-    inset-block: -40px;
-    transform: translateY(var(--photo-y, 0px));
+  .card {
+    transform: translateY(var(--card-y, 0px));
+  }
+}
+
+@media (width < 48rem) {
+  .frame {
+    grid-area: 1 / 1;
+    width: 40%;
+  }
+
+  .center {
+    z-index: 1;
+  }
+
+  .left {
+    --rest-x: -58%;
+    --rest-angle: -14deg;
+  }
+
+  .right {
+    --rest-x: 58%;
+    --rest-angle: 14deg;
+  }
+
+  .card {
+    transform: translateX(var(--rest-x, 0%)) rotate(var(--rest-angle, 0deg));
+  }
+
+  .rotation {
+    rotate: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .card {
+      transform: translate(var(--fan-x, var(--rest-x, 0%)), var(--fan-y, 0px)) rotate(var(--fan-angle, var(--rest-angle, 0deg)));
+    }
   }
 }

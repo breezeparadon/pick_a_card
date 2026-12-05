@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { revealMotion } from "../reveal-motion";
 
 export function WitchAvatar({ className }: { className: string }) {
   return (
@@ -35,9 +36,7 @@ export function ChatBubble({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: reducedMotion ? 0 : 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
+      {...revealMotion(!!reducedMotion, 0, 0.5)}
       className={cn("flex items-start gap-2", user && "justify-end")}
     >
       {!user && (showAvatar ? <WitchAvatar className="mt-1 size-7" /> : <span className="w-7 shrink-0" />)}

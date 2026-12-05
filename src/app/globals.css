@@ -129,6 +129,11 @@
     @apply bg-night-950 text-bone-50 antialiased;
     line-height: 1.65;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
   [id] {
     scroll-margin-top: 5rem;
   }
@@ -159,4 +164,31 @@
 
 @utility preserve-3d {
   transform-style: preserve-3d;
+}
+
+/* Twinkle cursor: four-point star (hotspot at centre). Fine pointers only; unlayered so it beats `cursor-pointer`. */
+@media (pointer: fine) {
+  html {
+    cursor: url("/cursor/star.svg") 14 14, auto;
+  }
+  a,
+  button,
+  summary,
+  label,
+  select,
+  [role="button"],
+  [role="radio"],
+  [role="tab"],
+  .cursor-pointer {
+    cursor: url("/cursor/star-hover.svg") 16 16, pointer;
+  }
+  input:not([type="radio"], [type="checkbox"], [type="range"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: url("/cursor/star.svg") 14 14, not-allowed;
+  }
 }

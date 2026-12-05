@@ -1,37 +1,92 @@
 "use client";
 
-import { motion, useMotionValue, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
-import { useLayoutEffect, useRef, type FocusEvent, type ReactNode } from "react";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
+import { useLayoutEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 
 import styles from "./services.module.css";
 
 const pinQuery = "(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)";
+const mobileQuery = "(width < 768px)";
 const focusGutter = 4;
-type RailStyle = MotionStyle & Record<"--service-track-x" | "--service-photo-x", MotionValue<string>>;
+type RailStyle = MotionStyle & Record<"--service-track-x" | "--service-art-x", MotionValue<string>>;
+type Slide = { element: HTMLElement; offset: number; width: number };
 
-export function ServiceRail({ heading, children }: { heading: ReactNode; children: ReactNode }) {
+export function ServiceRail({ heading, children, slideLabels }: {
+  heading: ReactNode;
+  children: ReactNode;
+  slideLabels: string[];
+}) {
   const scene = useRef<HTMLDivElement>(null);
   const layout = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const slides = useRef<Slide[]>([]);
+  const activeSlide = useRef(0);
+  const animateSlides = useRef(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const travel = useMotionValue(0);
   const { scrollYProgress } = useScroll({ target: scene, offset: ["start start", "end end"] });
+  const { scrollX } = useScroll({ container: frame });
   const x = useTransform(() => -scrollYProgress.get() * travel.get());
   const trackX = useTransform(x, (value) => `${value}px`);
-  const photoX = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
-  const railStyle: RailStyle = { "--service-track-x": trackX, "--service-photo-x": photoX };
+  const artX = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
+  const railStyle: RailStyle = { "--service-track-x": trackX, "--service-art-x": artX };
+
+  function updateSlides(position: number) {
+    let closest = 0;
+    let distance = Infinity;
+
+    slides.current.forEach(({ element, offset, width }, index) => {
+      const delta = offset - position;
+      if (animateSlides.current) {
+        const progress = Math.max(-1, Math.min(1, delta / width));
+        element.style.setProperty("--service-offset", String(progress));
+      }
+      if (Math.abs(delta) < distance) {
+        closest = index;
+        distance = Math.abs(delta);
+      }
+    });
+
+    if (activeSlide.current !== closest) {
+      activeSlide.current = closest;
+      setActiveIndex(closest);
+    }
+  }
+
+  useMotionValueEvent(scrollX, "change", updateSlides);
 
   useLayoutEffect(() => {
     const viewport = frame.current;
     const row = track.current;
     if (!viewport || !row) return;
 
-    const measure = () => travel.set(Math.max(0, row.offsetWidth - viewport.clientWidth));
+    const mobile = window.matchMedia(mobileQuery);
+    const motionAllowed = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const measure = () => {
+      const viewportWidth = viewport.clientWidth;
+      travel.set(Math.max(0, row.offsetWidth - viewportWidth));
+      animateSlides.current = motionAllowed.matches;
+      slides.current = mobile.matches
+        ? Array.from(row.querySelectorAll<HTMLElement>("[data-service-card]"), (element) => ({
+          element,
+          offset: element.offsetLeft - (viewportWidth - element.offsetWidth) / 2,
+          width: element.offsetWidth,
+        }))
+        : [];
+      updateSlides(viewport.scrollLeft);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
     observer.observe(row);
-    return () => observer.disconnect();
+    motionAllowed.addEventListener("change", measure);
+    mobile.addEventListener("change", measure);
+    return () => {
+      observer.disconnect();
+      motionAllowed.removeEventListener("change", measure);
+      mobile.removeEventListener("change", measure);
+    };
   }, [travel]);
 
   function revealFocusedCard(event: FocusEvent<HTMLDivElement>) {
@@ -71,6 +126,23 @@ export function ServiceRail({ heading, children }: { heading: ReactNode; childre
           >
             {children}
           </motion.div>
+        </div>
+        <div className="-mt-5 flex justify-center md:hidden" role="group" aria-labelledby="services-title">
+          {slideLabels.map((label, index) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              aria-current={activeIndex === index ? "true" : undefined}
+              className="grid size-11 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-violet-500"
+              onClick={() => {
+                const slide = slides.current[index];
+                if (slide) frame.current?.scrollTo({ left: slide.offset, behavior: "instant" });
+              }}
+            >
+              <span aria-hidden="true" className={styles.indicator} />
+            </button>
+          ))}
         </div>
       </div>
     </div>

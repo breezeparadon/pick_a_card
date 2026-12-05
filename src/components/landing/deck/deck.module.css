@@ -15,8 +15,16 @@
     animation-direction: reverse;
   }
 
-  .marquee:hover .track {
-    animation-play-state: paused;
+  @media (hover: hover), (min-width: 48rem) {
+    .marquee:hover .track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (width < 48rem) {
+    .marquee[data-held] .track {
+      animation-play-state: paused;
+    }
   }
 }
 

@@ -1,7 +1,10 @@
-import { motion, useAnimate, useIsPresent } from "motion/react";
+import { motion, useAnimate, useIsPresent, useMotionValue, useTransform } from "motion/react";
 import { useEffect } from "react";
 import { focusRing } from "@/components/reading/reading-ui";
 import { siamsi } from "@/content/site";
+import { revealBlur } from "./reveal";
+
+const fadeIn = { duration: 0.14 };
 
 export function FallenStick({ number, quick, reduced, open, onOpen }: {
   number: number;
@@ -13,16 +16,19 @@ export function FallenStick({ number, quick, reduced, open, onOpen }: {
   const [scope, animate] = useAnimate<HTMLDivElement>();
   const present = useIsPresent();
   const instant = quick || reduced;
+  const blur = useMotionValue(instant ? 0 : revealBlur);
+  const filter = useTransform(blur, (value) => value > 0 ? `blur(${value}px)` : "none");
 
   useEffect(() => {
     const sequence = instant
       ? animate(scope.current, { opacity: [0, 1] }, { duration: 0.2 })
       : animate([
-          [scope.current, { y: ["-108%", "-168%"], opacity: [0, 1] }, { type: "spring", visualDuration: 0.5, bounce: 0, opacity: { duration: 0.14 } }],
+          [scope.current, { y: ["-108%", "-168%"], opacity: [0, 1] }, { type: "spring", visualDuration: 0.5, bounce: 0, opacity: fadeIn }],
+          [blur, [revealBlur, 0], { ...fadeIn, at: "<" }],
           [scope.current, { y: "0%", x: 32, rotate: 78 }, { at: 0.5, type: "spring", visualDuration: 0.48, bounce: 0.2 }],
         ]);
     return () => sequence.stop();
-  }, [animate, instant, scope]);
+  }, [animate, blur, instant, scope]);
 
   return (
     <motion.div
@@ -33,7 +39,8 @@ export function FallenStick({ number, quick, reduced, open, onOpen }: {
       <div className="absolute -bottom-[15%] left-1/2 h-1/2 w-11 -translate-x-1/2">
         <motion.div
           ref={scope}
-          className="size-full"
+          className="size-full motion-reduce:filter-none!"
+          style={{ filter: instant ? "none" : filter }}
           initial={{ opacity: 0, x: instant ? 32 : 0, y: instant ? "0%" : "-108%", rotate: instant ? 78 : 0 }}
         >
           <button
