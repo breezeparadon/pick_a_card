@@ -1,0 +1,25 @@
+.marquee {
+  mask-image: linear-gradient(to right, transparent, currentColor 9%, currentColor 91%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row {
+    transform: translateX(var(--scrub-x));
+  }
+
+  .track {
+    animation: travel 42s linear infinite;
+  }
+
+  .reverse {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes travel {
+  to { transform: translateX(-33.333333%); }
+}

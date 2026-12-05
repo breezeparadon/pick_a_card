@@ -43,3 +43,26 @@ export interface DrawnCard {
   reversed: boolean;
   position: Position;
 }
+
+/* ---------- เซียมซี (fortune sticks) ---------- */
+
+export type SiamsiLevel = "excellent" | "good" | "fair" | "caution";
+export type SiamsiTopic = "general" | "love" | "work" | "money" | "health" | "travel" | "lost";
+export const SIAMSI_TOPICS: readonly SiamsiTopic[] = ["general", "love", "work", "money", "health", "travel", "lost"] as const;
+export const SIAMSI_COUNT = 28;
+
+export interface SiamsiStick {
+  /** 1–28 */
+  number: number;
+  level: SiamsiLevel;
+  /** Short Thai title, e.g. "จันทร์เต็มดวงหลังเมฆผ่าน". */
+  title: string;
+  /** Original 4-line Thai verse (กลอน), our own writing. */
+  verse: [string, string, string, string];
+  /** 1–2 Thai sentences per topic. */
+  topics: Record<SiamsiTopic, string>;
+  /** One concrete Thai sentence from Misa. */
+  advice: string;
+}
+
+export type ServiceKey = "tarot" | "siamsi" | "daily" | "colors";

@@ -1,0 +1,76 @@
+.track {
+  display: grid;
+  gap: 2rem;
+  max-width: 640px;
+  margin: 2rem auto 0;
+}
+
+.photo {
+  aspect-ratio: 4 / 5;
+  max-height: 32rem;
+}
+
+.pinnedCopy,
+.dim {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .frame {
+    transform: translateY(var(--flow-y, 0px));
+    opacity: var(--flow-opacity, 1);
+  }
+
+  @media (min-width: 1024px) and (min-height: 700px) {
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 3rem;
+    }
+
+    .heading {
+      position: sticky;
+      top: 12svh;
+      align-self: start;
+    }
+
+    .pinnedCopy,
+    .dim {
+      display: block;
+    }
+
+    .flowCopy {
+      display: none;
+    }
+
+    .track {
+      display: block;
+      width: min(100%, 53svh, 512px);
+      margin: 0;
+      justify-self: center;
+      align-self: start;
+    }
+
+    .frame {
+      position: sticky;
+      top: 12svh;
+      transform: none;
+      opacity: 1;
+    }
+
+    .frame + .frame {
+      margin-top: 8svh;
+    }
+
+    .photo {
+      height: 68svh;
+      max-height: none;
+      transform: scale(var(--stack-scale, 0.92));
+      transform-origin: top center;
+    }
+
+    .dim {
+      opacity: var(--stack-dim, 0);
+    }
+  }
+}

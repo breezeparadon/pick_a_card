@@ -48,6 +48,9 @@ src/components/ui/*                                            vendor (shadcn: b
 | `src/components/shared/{site-header,site-footer}.tsx`, `src/components/landing/**` | A | W2 |
 | `src/components/reading/**` except C's files | B | W2 |
 | `src/components/reading/{ask-more,share-button,share-image}.tsx` (+ `reading/ask/`, `reading/share/` helper folders) | C | W2 |
+| `src/content/siamsi/sticks.ts` | R5 | W3 |
+| `src/components/siamsi/**` (incl. shared `cylinder-art.tsx`, export `SiamsiCylinderArt` — contract fixed), `src/lib/siamsi/**` | S | W3 |
+| `src/components/landing/services.tsx` (+ `landing/services/`), `src/components/shared/site-header.tsx` | A2 | W3 |
 
 ### Component / function contracts (signatures are fixed; stubs exist)
 
@@ -105,4 +108,6 @@ drawFromDeck(deck, pickedIndices, spread, rng?): DrawnCard[]    // picked deck p
    markup on `useReducedMotion()`/`window` — change animation values instead).
 8. Images: `next/image` with `sizes`; card faces from `card.image`. Default quality only (75).
 9. A11y: one `<h1>` per page, buttons are `<button>`, visible focus, card picks keyboard-operable, `aria-live` for results/errors.
-10. Finish with a short report: files changed, checks + results, deviations, requests for lead.
+10. `cacheComponents` is ON: **no** route segment config exports (`runtime`, `dynamic`, `revalidate`, …) — the dev server rejects them even though tsc passes.
+11. User-facing text never says "AI"/Gemini/model — the reader is "แม่มดมิสะ" (see DESIGN.md).
+12. Finish with a short report: files changed, checks + results, deviations, requests for lead.

@@ -1,0 +1,53 @@
+.candySmoke {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--color-candy-400) 22%, transparent), transparent 70%);
+}
+
+.violetSmoke {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--color-violet-300) 18%, transparent), transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .candySmoke {
+    animation: drift 19s ease-in-out infinite alternate;
+  }
+
+  .violetSmoke {
+    animation: drift 23s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    clip-path: var(--siamsi-clip);
+  }
+
+  .photo {
+    transform: scale(var(--siamsi-scale, 1));
+  }
+
+  .copy {
+    opacity: var(--siamsi-opacity, 1);
+    transform: translateY(var(--siamsi-y, 0px));
+    pointer-events: var(--siamsi-pointer, auto);
+  }
+
+  :has(> .copy:focus-within) > .backdrop {
+    clip-path: none;
+  }
+
+  .copy:focus-within {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-4%, 5%) scale(0.95);
+  }
+
+  to {
+    transform: translate(12%, -12%) scale(1.15);
+  }
+}

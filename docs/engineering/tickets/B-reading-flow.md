@@ -2,7 +2,7 @@
 
 Read `docs/engineering/PLAN.md` (rules + contracts), `DESIGN.md`, `docs/engineering/MOTION.md` (Engine, Fallbacks,
 Reading app scenes), `src/content/{site,types,cards}.ts`, `src/content/readings/index.ts`, `src/lib/tarot/draw.ts`
-(W1, merged), `src/components/tarot/*` (W1, merged).
+(W1, already in the tree), `src/components/tarot/*` (W1, already in the tree).
 
 **You own:** `src/components/reading/**` **except** `ask-more.tsx`, `share-button.tsx`, `share-image.tsx`,
 `reading/ask/`, `reading/share/` (ticket C). Replace the `reading-app.tsx` stub (keep `export function ReadingApp`).

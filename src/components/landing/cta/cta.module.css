@@ -1,0 +1,9 @@
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    clip-path: var(--panel-clip);
+  }
+
+  .moon {
+    transform: translateY(var(--moon-y));
+  }
+}

@@ -1,0 +1,49 @@
+.shade {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .titleLine {
+    animation: rise 0.72s var(--ease-expo) backwards;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .scene {
+    height: 180svh;
+  }
+
+  .frame {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-bottom: 16svh;
+  }
+
+  .curtain {
+    clip-path: var(--curtain, inset(10% 14% round 28px));
+  }
+
+  .photo {
+    transform: scale(var(--photo-scale, 1.15));
+  }
+
+  .shade {
+    opacity: var(--shade, 0);
+  }
+
+  .copy:not(:focus-within) {
+    transform: translateY(var(--copy-y, 0px));
+    opacity: var(--copy-opacity, 1);
+    pointer-events: var(--copy-pointer-events, auto);
+  }
+
+  .hint {
+    opacity: var(--hint-opacity, 1);
+  }
+}
+
+@keyframes rise {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}

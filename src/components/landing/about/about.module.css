@@ -1,0 +1,23 @@
+.wordmark {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-candy-400);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .wordmark {
+    transform: translateX(var(--wordmark-x, 0%));
+  }
+
+  .phrase {
+    opacity: var(--phrase-opacity, 1);
+  }
+
+  .frame {
+    clip-path: var(--photo-clip, inset(0));
+  }
+
+  .photo {
+    inset-block: -40px;
+    transform: translateY(var(--photo-y, 0px));
+  }
+}

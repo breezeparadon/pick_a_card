@@ -1,0 +1,60 @@
+.shake {
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.group):is(:hover, :focus-visible) .shake {
+    animation: shake 550ms var(--ease-expo);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: none; }
+  20% { transform: translateY(-4px) rotate(-5deg); }
+  44% { transform: rotate(4deg); }
+  68% { transform: translateY(-2px) rotate(-2deg); }
+  85% { transform: rotate(1deg); }
+}
+
+.card {
+  width: min(78vw, 24rem);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .scene {
+    height: 250svh;
+  }
+
+  .layout {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);
+    align-items: center;
+    padding-block: 4rem 1rem;
+  }
+
+  .viewport {
+    overflow: clip;
+    scroll-snap-type: none;
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .track {
+    transform: translateX(var(--service-track-x, 0px));
+  }
+
+  .card {
+    width: min(32vw, 48svh, 25rem);
+  }
+
+  .photo {
+    inset-inline: -5%;
+    transform: translateX(var(--service-photo-x, 4%));
+  }
+}

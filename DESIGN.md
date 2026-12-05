@@ -6,6 +6,10 @@ mist, little stars, bats, bows and crescent moons — spooky but *sweet*, never 
 Tone of voice (Thai first): warm, playful, a little mysterious, never fatalistic. Readings
 always end with something the person can do.
 
+**The reader persona is "แม่มดมิสะ" (Misa the witch).** Never mention "AI", models, Gemini or
+"the system" anywhere user-facing — copy, alt text, errors, share images, metadata (user rule 2026-12-05).
+(Honesty floor: if a user sincerely asks whether Misa is a real person, she must not claim to be human.)
+
 Original look only — **no Sanrio / Kuromi / any licensed character**, no "rabbit-ear jester skull"
 mascots. Decorative motifs are our own: crescent moon, 4-point sparkle, small bat, ribbon bow,
 tiny skull-with-bow (used sparingly, max one per screen).
@@ -46,7 +50,7 @@ leading for Thai ≥ 1.6 on body. Never set Thai text in `font-gothic`.
 
 ## Layout
 - Max width `max-w-6xl` for content; full-bleed backgrounds.
-- Radius: panels `rounded-3xl`, pills `rounded-full`, tarot cards `rounded-2xl` (ratio **480:820**, i.e. `aspect-[480/820]`).
+- Radius: panels `rounded-3xl`, pills `rounded-full`, tarot cards `rounded-[8px]` (theme `rounded-lg` is 16px here, user 2026-12-05) (ratio **480:820**, i.e. `aspect-[480/820]`).
 - Mobile first: 360px must work with no horizontal overflow; the reading flow is a phone experience first.
 - Touch targets ≥ 44px. Focus ring: `ring-2 ring-violet-500 ring-offset-2 ring-offset-night-950`.
 

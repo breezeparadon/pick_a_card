@@ -4,7 +4,7 @@ Read `docs/engineering/PLAN.md` (rules), `DESIGN.md`, `docs/engineering/MOTION.m
 `src/content/site.ts` (`brand`, `nav`, `landing`, `footer`), `src/content/cards.ts`.
 Motion technique references (read-only): `/home/breezedev/ellisbespoke/src/components/sections/` and
 `/home/breezedev/portfoliobreeze/src/components/sections/` (pinned scenes, word reveal, line draw, pill→panel, footer reveal).
-Use `CardBack` and `TarotCard` from `@/components/tarot/*` (W1, already merged) — don't re-implement them.
+Use `CardBack` and `TarotCard` from `@/components/tarot/*` (W1, already in the tree) — don't re-implement them.
 
 **You own:** `src/components/shared/{site-header,site-footer}.tsx`, `src/components/landing/**`
 (replace stubs `hero, steps, ask-teaser, deck-marquee, cta, floating-cta` — keep export names; client helpers in

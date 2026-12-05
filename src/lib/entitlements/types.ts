@@ -23,6 +23,12 @@ export interface EntitlementStore {
   consumeAsk(subjectId: string): Promise<{ ok: boolean; allowance: Allowance }>;
   /** Give back the last consumed ask (e.g. the AI call failed). */
   refundAsk(subjectId: string): Promise<void>;
+  /**
+   * Check and consume one ask from every subject together (all or nothing) — the route uses this
+   * with the visitor-cookie and IP subjects. Returns a release function that refunds exactly this
+   * reservation, or null when any subject has nothing left.
+   */
+  reserveAsk(subjectIds: readonly string[]): Promise<(() => Promise<void>) | null>;
   /** Future coupon hook: add credits from a source such as "coupon:ABC123". Not exposed via any route yet. */
   addCredits(subjectId: string, amount: number, source: string): Promise<Allowance>;
 }

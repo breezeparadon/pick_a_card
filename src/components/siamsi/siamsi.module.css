@@ -1,0 +1,29 @@
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes float-in {
+  from { transform: translateY(40px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.08); opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > div { overflow: hidden; }
+  .intro > div > * { animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .intro > div:nth-child(2) > * { animation-delay: 0.08s; }
+  .intro > div:nth-child(3) > * { animation-delay: 0.16s; }
+  .arrival { animation: float-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .glow { animation: breathe 5s ease-in-out infinite; }
+}
+
+.paper {
+  background-color: var(--color-bone-50);
+  background-image:
+    radial-gradient(ellipse at center, transparent 45%, color-mix(in srgb, var(--color-violet-300) 22%, transparent)),
+    repeating-linear-gradient(115deg, transparent 0 5px, color-mix(in srgb, var(--color-bone-300) 13%, transparent) 6px, transparent 7px 13px);
+}

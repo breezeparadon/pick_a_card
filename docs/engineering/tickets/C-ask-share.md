@@ -2,7 +2,7 @@
 
 Read `docs/engineering/PLAN.md` (rules, `/api/ask` contract), `DESIGN.md`, `docs/engineering/MOTION.md` (Q1, Q2),
 `src/content/site.ts` (`ask`, `share`, `topics`, `positions`, `reading.orientation`, `brand`), `src/lib/ask/types.ts`,
-`src/lib/config.ts` (`ASK_MAX_CHARS`), `src/content/readings/index.ts`, `src/components/tarot/*` (merged).
+`src/lib/config.ts` (`ASK_MAX_CHARS`), `src/content/readings/index.ts`, `src/components/tarot/*` (already in the tree).
 
 **You own:** `src/components/reading/{ask-more,share-button,share-image}.tsx` and helper folders
 `src/components/reading/ask/`, `src/components/reading/share/`. Keep the exported names + props of the stubs

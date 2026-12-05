@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    opacity: var(--word-opacity);
+  }
+
+  .chat {
+    clip-path: var(--chat-clip);
+  }
+
+  .dot {
+    animation: typing 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes typing {
+  0%, 65%, 100% { transform: translateY(0); opacity: .55; }
+  32% { transform: translateY(-4px); opacity: 1; }
+}

@@ -1,12 +1,98 @@
 "use client";
-/** STUB — owned by ticket C. Props are the contract (see PLAN.md); keep them. */
+
+import { Download, LoaderCircle } from "lucide-react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { toast } from "sonner";
+import { share } from "@/content/site";
 import type { DrawnCard, Topic } from "@/content/types";
+import { downloadFile } from "./share/download";
+import { ShareImage, SHARE_HEIGHT, SHARE_WIDTH } from "./share-image";
 
 export interface ShareButtonProps {
   topic: Topic;
   drawn: DrawnCard[];
 }
 
-export function ShareButton(_props: ShareButtonProps) {
-  return <div data-stub="ShareButton" />;
+export function ShareButton({ topic, drawn }: ShareButtonProps) {
+  const [busy, setBusy] = useState(false);
+  const [capturing, setCapturing] = useState(false);
+  const container = useRef<HTMLDivElement>(null);
+
+  async function save() {
+    if (busy) return;
+    flushSync(() => {
+      setBusy(true);
+      setCapturing(true);
+    });
+
+    try {
+      const node = container.current?.firstElementChild;
+      if (!(node instanceof HTMLElement)) throw new Error();
+
+      let png: string;
+      try {
+        const [{ toPng }] = await Promise.all([
+          import("html-to-image"),
+          document.fonts.ready,
+          ...Array.from(node.querySelectorAll("img"), (image) => image.decode()),
+        ]);
+        png = await toPng(node, {
+          pixelRatio: 1,
+          cacheBust: false,
+          width: SHARE_WIDTH,
+          height: SHARE_HEIGHT,
+        });
+      } finally {
+        setCapturing(false);
+      }
+
+      const blob = await (await fetch(png)).blob();
+      const file = new File([blob], share.fileName, { type: "image/png" });
+      const data = { files: [file] };
+
+      // Phones/tablets: native share sheet. Desktop: plain download (the OS share window is awkward there).
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      if (touch && navigator.canShare?.(data)) {
+        try {
+          await navigator.share(data);
+        } catch (error) {
+          if (error instanceof DOMException && error.name === "AbortError") return;
+          // Rendering the PNG can outlast the browser's transient user activation.
+          if (!(error instanceof DOMException) || error.name !== "NotAllowedError") throw error;
+          downloadFile(file);
+        }
+      } else {
+        downloadFile(file);
+      }
+      toast.success(share.done);
+    } catch {
+      toast.error(share.failed);
+    } finally {
+      setCapturing(false);
+      setBusy(false);
+    }
+  }
+
+  const Icon = busy ? LoaderCircle : Download;
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={save}
+        disabled={busy}
+        aria-busy={busy}
+        className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full border border-violet-300 px-5 py-2 text-violet-300 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 disabled:opacity-50"
+      >
+        <Icon aria-hidden="true" className={busy ? "size-4 shrink-0 motion-safe:animate-spin" : "size-4 shrink-0"} />
+        {busy ? share.generating : share.button}
+      </button>
+      {capturing && (
+        <div ref={container} aria-hidden="true" className="pointer-events-none fixed top-0 left-[-10000px]">
+          <ShareImage topic={topic} drawn={drawn} />
+        </div>
+      )}
+    </>
+  );
 }
