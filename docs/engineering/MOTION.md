@@ -188,3 +188,11 @@ or reveal with opacity/transform alone. After the animation ends the element mus
 Brief: `tickets/MB-common.md`. Thai headings: `<Phrase>` (`shared/phrase.tsx`) + `​` break markers in copy;
 `h1–h3 { text-wrap: balance }`. Mobile dock (MB1) replaces the floating CTA below md. Playful touches must be
 scroll-driven or press-driven, transform/opacity only, and static under reduced motion. Desktop unchanged.
+
+## Service tile art (landing services rail)
+
+- Art is SVG (`src/components/landing/services/service-art.tsx`); keyframes live in `services.module.css`. All loops are `prefers-reduced-motion: no-preference` only.
+- Siamsi: 3.2s loop — cylinder (`.rock`, pivot at its base) swings with a decaying amplitude, sticks (`.rattle`) bounce inside, then the lucky stick (`.lucky`) rises 30 units and sinks back; ~40% of the loop is rest.
+- Daily: sun rays spin 24s, orbit ring 40s, moon bobs 4.8s, two sparkles twinkle out of phase.
+- Colours: swatches hop in a left-to-right wave (0.12s stagger), arc dashes flow.
+- Daily and colours tiles have a colour wash + a large faint line-art watermark (zodiac wheel / lotus, `ServiceBackdrop`) bleeding off the top-left, rotating 120s.

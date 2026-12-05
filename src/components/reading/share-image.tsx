@@ -156,8 +156,11 @@ export function ShareImage({
   summary,
   topic,
   drawn,
+  faces,
 }: {
   question: string;
+  /** Card faces as data URLs (see ShareButton); falls back to the image path. */
+  faces?: string[];
   summary?: string;
   topic: Topic;
   drawn: DrawnCard[];
@@ -192,13 +195,13 @@ export function ShareImage({
         )}
 
         <div className="flex justify-center gap-[28px]">
-          {drawn.map(({ card, reversed, position }) => (
+          {drawn.map(({ card, reversed, position }, index) => (
             <figure key={position} style={{ width: cardWidth }}>
               {!single && <p className="mb-[12px] text-[24px] text-violet-300">{positions[position].label}</p>}
               {/* The PNG exporter embeds the same-origin card face directly. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={card.image}
+                src={faces?.[index] ?? card.image}
                 alt=""
                 width={cardWidth}
                 height={Math.round(cardWidth * 820 / 480)}

@@ -20,20 +20,37 @@ export interface ShareButtonProps {
   drawn: DrawnCard[];
 }
 
+/** Embed a same-origin image as a data URL, so the exporter never has to wait for a network load. */
+async function toDataUrl(src: string) {
+  const blob = await (await fetch(src)).blob();
+  return await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
 export function ShareButton({ question, summary, topic, drawn }: ShareButtonProps) {
   const reduced = !!useReducedMotion();
   const [busy, setBusy] = useState(false);
   const [capturing, setCapturing] = useState(false);
+  const [faces, setFaces] = useState<string[]>();
   const container = useRef<HTMLDivElement>(null);
 
   async function save() {
     if (busy) return;
-    flushSync(() => {
-      setBusy(true);
-      setCapturing(true);
-    });
+    flushSync(() => setBusy(true));
 
     try {
+      // iOS Safari / in-app browsers (LINE) draw the SVG snapshot before <img> loads, leaving blank cards.
+      // Inline the card faces as data URLs first, then render the capture node.
+      const embedded = await Promise.all(drawn.map(({ card }) => toDataUrl(card.image).catch(() => card.image)));
+      flushSync(() => {
+        setFaces(embedded);
+        setCapturing(true);
+      });
+
       const node = container.current?.firstElementChild;
       if (!(node instanceof HTMLElement)) throw new Error();
 
@@ -44,12 +61,10 @@ export function ShareButton({ question, summary, topic, drawn }: ShareButtonProp
           document.fonts.ready,
           ...Array.from(node.querySelectorAll("img"), (image) => image.decode()),
         ]);
-        png = await toPng(node, {
-          pixelRatio: 1,
-          cacheBust: false,
-          width: SHARE_WIDTH,
-          height: SHARE_HEIGHT,
-        });
+        const options = { pixelRatio: 1, cacheBust: false, width: SHARE_WIDTH, height: SHARE_HEIGHT };
+        // WebKit decodes images inside the SVG lazily: the first pass warms them up, the second is complete.
+        await toPng(node, options);
+        png = await toPng(node, options);
       } finally {
         setCapturing(false);
       }
@@ -98,7 +113,7 @@ export function ShareButton({ question, summary, topic, drawn }: ShareButtonProp
       </motion.button>
       {capturing && (
         <div ref={container} aria-hidden="true" className="pointer-events-none fixed top-0 left-[-10000px]">
-          <ShareImage question={question} summary={summary} topic={topic} drawn={drawn} />
+          <ShareImage question={question} summary={summary} topic={topic} drawn={drawn} faces={faces} />
         </div>
       )}
     </>

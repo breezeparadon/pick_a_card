@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Phrase } from "@/components/shared/phrase";
 import { services, servicesSection, servicesSoon, type ServiceIcon } from "@/content/site";
 import { focusRing } from "./reading-link";
-import { ServiceArt } from "./services/service-art";
+import { ServiceArt, ServiceBackdrop } from "./services/service-art";
 import { ServiceRail } from "./services/service-rail";
 import styles from "./services/services.module.css";
 
@@ -43,6 +43,7 @@ export function Services() {
           const content = (
             <>
               <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]" aria-hidden="true">
+                <ServiceBackdrop service={key} />
                 <div className={styles.glow} />
                 <div className={`${styles.art} ${live ? "" : "opacity-45 grayscale"}`}>
                   <ServiceArt service={key} />

@@ -121,3 +121,135 @@ button[aria-current="true"] .indicator {
     transform: translateX(var(--service-art-x, 4%));
   }
 }
+
+/* ---- Service art motion (tiles in the services rail) ---- */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--color-bone-50);
+}
+
+.backdropDaily {
+  background: linear-gradient(160deg, var(--color-violet-500), color-mix(in oklab, var(--color-violet-500) 35%, var(--color-night-800)) 55%, var(--color-night-800));
+}
+
+.backdropColors {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--color-candy-400) 45%, var(--color-violet-500)), color-mix(in oklab, var(--color-candy-400) 25%, var(--color-night-800)) 55%, var(--color-night-800));
+}
+
+/* Big faint line-art motif bleeding off the top-left corner. */
+.mark {
+  position: absolute;
+  top: -22%;
+  left: -38%;
+  width: 118%;
+  opacity: 0.14;
+}
+
+.rock {
+  transform-origin: 50% 96%;
+}
+
+.rattle,
+.lucky,
+.sun,
+.moon,
+.twinkle,
+.swatch {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rock {
+    animation: rock 3.2s ease-in-out 0.6s infinite;
+  }
+
+  .rattle {
+    animation: rattle 3.2s ease-in-out 0.6s infinite;
+  }
+
+  .lucky {
+    animation: lucky 3.2s var(--ease-expo) 0.6s infinite;
+  }
+
+  .markSpin {
+    animation: spin 120s linear infinite;
+  }
+
+  .orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spin 40s linear infinite;
+  }
+
+  .sun {
+    animation: spin 24s linear infinite;
+  }
+
+  .moon {
+    animation: bob 4.8s ease-in-out infinite alternate;
+  }
+
+  .twinkle {
+    animation: twinkle 2.4s ease-in-out infinite;
+  }
+
+  .swatch {
+    animation: hop 3s ease-in-out infinite;
+  }
+
+  .arc {
+    animation: dash 6s linear infinite;
+  }
+}
+
+/* Swing that dies down, then rests (~40% of the loop) before the next shake. */
+@keyframes rock {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  6% { transform: rotate(-5deg); }
+  13% { transform: rotate(4.5deg); }
+  20% { transform: rotate(-3.6deg); }
+  27% { transform: rotate(3deg); }
+  34% { transform: rotate(-2deg); }
+  41% { transform: rotate(1.3deg); }
+  48% { transform: rotate(-0.5deg); }
+}
+
+@keyframes rattle {
+  0%, 56%, 100% { transform: translateY(0); }
+  4%, 18%, 32%, 44% { transform: translateY(-4px); }
+  11%, 25%, 38%, 50% { transform: translateY(1px); }
+}
+
+/* The lucky stick rises out of the pack right after the shake, then sinks back. */
+@keyframes lucky {
+  0%, 46%, 96%, 100% { transform: translateY(0); }
+  58%, 82% { transform: translateY(-30px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bob {
+  from { transform: translateY(-3px) rotate(-4deg); }
+  to { transform: translateY(4px) rotate(3deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(0.6); opacity: 0.5; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes hop {
+  0%, 40%, 100% { transform: translateY(0) scale(1); }
+  14% { transform: translateY(-9px) scale(1.12); }
+  26% { transform: translateY(1px) scale(0.97); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: -70; }
+}

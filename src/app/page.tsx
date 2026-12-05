@@ -6,7 +6,6 @@ import { Experience } from "@/components/landing/experience";
 import { FloatingCta } from "@/components/landing/floating-cta";
 import { Hero } from "@/components/landing/hero";
 import { Services } from "@/components/landing/services";
-import { SiamsiFeature } from "@/components/landing/siamsi-feature";
 import { Values } from "@/components/landing/values";
 import { SiteFooter } from "@/components/shared/site-footer";
 import { SiteHeader } from "@/components/shared/site-header";
@@ -24,7 +23,6 @@ export default function Home() {
         <AskTeaser />
         <About />
         <Values />
-        <SiamsiFeature />
         <DeckMarquee />
         <Cta />
       </main>
