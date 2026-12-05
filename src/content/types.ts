@@ -1,0 +1,45 @@
+/** Content contract — lead-owned. Builders import these types, never redefine them. */
+
+export type Topic = "general" | "love" | "work" | "money";
+export const TOPICS: readonly Topic[] = ["general", "love", "work", "money"] as const;
+
+export type Arcana = "major" | "minor";
+export type Suit = "wands" | "cups" | "swords" | "pentacles";
+
+/** e.g. "major-00", "wands-01" … "pentacles-14" (01 = Ace, 11 = Page, 12 = Knight, 13 = Queen, 14 = King). */
+export type CardId = `major-${string}` | `${Suit}-${string}`;
+
+export interface TarotCard {
+  id: CardId;
+  arcana: Arcana;
+  suit: Suit | null;
+  /** 0–21 for major, 1–14 for minor. */
+  number: number;
+  nameEn: string;
+  nameTh: string;
+  /** Image path under /public, e.g. "/cards/rws/major-00.webp". */
+  image: string;
+}
+
+export type Orientation = "upright" | "reversed";
+
+export interface CardReading {
+  /** 3–4 short Thai keywords per orientation. */
+  keywords: Record<Orientation, string[]>;
+  /** 2–3 Thai sentences per topic per orientation. */
+  upright: Record<Topic, string>;
+  reversed: Record<Topic, string>;
+  /** One actionable Thai sentence per orientation. */
+  advice: Record<Orientation, string>;
+}
+
+export type ReadingMap = Partial<Record<CardId, CardReading>>;
+
+export type SpreadKind = "one" | "three";
+export type Position = "single" | "past" | "present" | "future";
+
+export interface DrawnCard {
+  card: TarotCard;
+  reversed: boolean;
+  position: Position;
+}

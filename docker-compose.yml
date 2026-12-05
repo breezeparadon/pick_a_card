@@ -1,0 +1,31 @@
+# Development only (next dev + hot reload).
+#
+#   docker compose up -d          start  → http://localhost:3700
+#   docker compose logs -f web    follow logs
+#   docker compose down           stop
+#
+# Host port 3700. Rebuild only after changing package.json / package-lock.json:
+#   docker compose up -d --build --renew-anon-volumes
+# After editing globals.css or adding new Tailwind classes:
+#   docker compose up -d --force-recreate --renew-anon-volumes
+name: pick_a_card
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: pick-a-card-dev
+    container_name: pick-a-card-dev
+    ports:
+      - "3700:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped

@@ -1,0 +1,18 @@
+# Dev image: installs dependencies only. Source code is bind-mounted by
+# docker-compose.yml, so code edits hot-reload without rebuilding the image.
+FROM node:24-bookworm-slim
+
+WORKDIR /app
+
+# Pre-create the dirs that compose mounts as volumes so they are owned by
+# the non-root `node` user (uid 1000, same as the host user on WSL).
+RUN mkdir -p node_modules .next && chown -R node:node /app
+
+USER node
+
+COPY --chown=node:node package.json package-lock.json ./
+RUN npm ci
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
